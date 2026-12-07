@@ -2,17 +2,14 @@
 // Usage: node scripts/check-urls.mjs [baseUrl]   (default http://localhost:4321)
 const base = process.argv[2] ?? 'http://localhost:4321';
 
-const KEEP = [
-  '/', '/blog/',
-  '/blog/yahoo-finance-aktiepriser-i-google-sheets/',
-  '/blog/automatisk-validering-af-eu-momsnumre-via-vies-en-case-med-erp-integration-og-sign-up-optimering/',
-  '/blog/optimer-wordpress-hastighed-og-seo-med-caching/',
-  '/blog/category/automatisering/', '/blog/category/optimering/',
-  '/en/', '/en/blog/', '/rss.xml', '/sitemap-index.xml', '/robots.txt',
-];
+const KEEP = ['/', '/en/', '/sitemap-index.xml', '/robots.txt'];
 const REDIRECT = {
-  '/blog/author/jona8820/': '/blog/',
-  '/feed/': '/rss.xml',
+  '/blog/': '/',
+  '/blog/yahoo-finance-aktiepriser-i-google-sheets/': '/',
+  '/blog/category/automatisering/': '/',
+  '/blog/author/jona8820/': '/',
+  '/en/blog/': '/en/',
+  '/feed/': '/',
   '/sitemap_index.xml': '/sitemap-index.xml',
   '/post-sitemap.xml': '/sitemap-index.xml',
   '/project/': '/',

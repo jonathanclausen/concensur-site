@@ -14,12 +14,9 @@ export interface Translations {
   seo: {
     homeTitle: string;
     homeDescription: string;
-    blogTitle: string;
-    blogDescription: string;
   };
   nav: {
     home: string;
-    blog: string;
   };
   hero: {
     eyebrow: string;
@@ -73,11 +70,6 @@ export interface Translations {
     terms: string;
     rights: string;
   };
-  blog: {
-    heading: string;
-    empty: string;
-    notFound: string;
-  };
 }
 
 export const TRANSLATIONS: Record<Lang, Translations> = {
@@ -86,12 +78,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       homeTitle: 'Concensur | Full-stack .NET-udvikler',
       homeDescription:
         'Softwareudvikler med speciale i full-stack .NET-udvikling i skalerede arkitekturer. Tager freelanceprojekter inden for webudvikling, e-commerce og automatisering.',
-      blogTitle: 'Blog | Concensur',
-      blogDescription: 'Artikler om automatisering, .NET-udvikling og webshop-optimering fra Jonathan Clausen.',
     },
     nav: {
       home: 'Forside',
-      blog: 'Blog',
     },
     hero: {
       eyebrow: 'Full-stack .NET-udvikler',
@@ -112,34 +101,29 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Jeg arbejder dagligt med AI-kodeagenter som Claude Code og hjælper teams med at få dem til at levere kode, der holder i produktion: kontekst og instruktioner til kodebasen, MCP-integrationer til egne systemer, og review- og testprocesser omkring agenternes arbejde. Jeg bygger også agentbaserede løsninger, hvor LLM\'er med værktøjskald automatiserer forretningsprocesser fra ende til anden.',
         },
         {
-          title: '.NET Udvikling',
+          title: 'AI-agenter i forretningen',
           description:
-            'Solid erfaring med at udvikle effektive, skalerbare løsninger på .NET-platformen til enterprise-miljøer. Jeg bruger C#, ASP.NET, Entity Framework og MSSQL Server til at skrive robust og vedligeholdelsesvenlig kode, der er bygget til at holde i store, kritiske systemer.',
+            'Agenter, der overtager gentagne opgaver i ordre-, økonomi- og kundeflows: de læser data, slår op i jeres systemer, tager beslutninger inden for faste rammer og sender det svære videre til et menneske.',
         },
         {
-          title: 'Full-Stack udvikling',
+          title: 'MCP-servere og integrationer',
           description:
-            'Som full stack-udvikler bygger jeg komplette applikationer, der dækker både frontend og backend. Jeg bruger Angular og React til dynamiske, responsive brugergrænseflader, og implementerer backend-løsninger med RPC og REST for effektiv systemkommunikation.',
+            'Jeg giver agenterne sikker adgang til jeres egne systemer via MCP-servere og API\'er: ERP som e-conomic, webshops, databaser og interne værktøjer, med styr på rettigheder og logning.',
         },
         {
-          title: 'Skaleret & distribueret arkitektur',
+          title: 'Kontekst, evals og kvalitet',
           description:
-            'Erfaring med at designe og videreudvikle software i skalerede, shardede arkitekturer, hvor performance, datakonsistens og driftsstabilitet er afgørende i takt med at systemet og brugerbasen vokser.',
+            'CLAUDE.md, skills og hooks, der lærer agenten jeres konventioner, og evals, tests og code review, der fanger fejl, før de når produktion. Det er forskellen på en demo og noget, teamet stoler på.',
         },
         {
-          title: 'Rapportering',
+          title: '.NET og full-stack',
           description:
-            'Jeg udvikler og implementerer rapporteringsværktøjer, der giver realtidsindsigt i virksomhedens processer og performance. Ved at kombinere automatisering og datadrevet rapportering hjælper jeg organisationer med at træffe informerede beslutninger.',
+            'Fundamentet under agenterne: C#, ASP.NET, Entity Framework og MSSQL i backend, Angular og React i frontend. Jeg leder til daglig et udviklerteam hos Dalux.',
         },
         {
-          title: 'Optimering af processer',
+          title: 'Skaleret arkitektur',
           description:
-            'Jeg optimerer og automatiserer arbejdsprocesser for at forbedre effektiviteten og reducere manuelle opgaver, med scripts til datahåndtering, systemintegrationer og opgaveautomatisering.',
-        },
-        {
-          title: 'E-commerce & WordPress (freelance)',
-          description:
-            'Ved siden af mit faste arbejde har jeg stor erfaring med at udvikle og vedligeholde e-commerce-løsninger som freelancer, hvor WooCommerce og WordPress er mine primære værktøjer — fra temacustomisering og betalingsintegration til SEO og performance.',
+            'Erfaring med software i skalerede, shardede arkitekturer, hvor performance, datakonsistens og drift skal holde, når både systemet og agenterne der arbejder i det, vokser.',
         },
       ],
     },
@@ -240,23 +224,15 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       terms: 'Forretningsbetingelser',
       rights: 'Alle rettigheder forbeholdes',
     },
-    blog: {
-      heading: 'Blogindlæg',
-      empty: 'Der er ingen blogindlæg endnu — kom snart tilbage.',
-      notFound: 'Vi kunne ikke finde det blogindlæg.',
-    },
   },
   en: {
     seo: {
       homeTitle: 'Concensur | Full-stack .NET Developer',
       homeDescription:
         'Software developer specializing in full-stack .NET development within scaled architectures. Available for freelance projects in web development, e-commerce, and automation.',
-      blogTitle: 'Blog | Concensur',
-      blogDescription: 'Articles on automation, .NET development, and webshop optimization from Jonathan Clausen.',
     },
     nav: {
       home: 'Home',
-      blog: 'Blog',
     },
     hero: {
       eyebrow: 'Full-stack .NET Developer',
@@ -277,34 +253,29 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'I work with AI coding agents like Claude Code every day and help teams get them to ship code that holds up in production: context and instructions for the codebase, MCP integrations with in-house systems, and review and test processes around the agents\' work. I also build agent-based solutions where LLMs with tool calling automate business processes end to end.',
         },
         {
-          title: '.NET Development',
+          title: 'AI agents in the business',
           description:
-            "Solid experience developing efficient, scalable solutions on the .NET platform for enterprise environments. I use C#, ASP.NET, Entity Framework, and MSSQL Server to write robust, maintainable code built to hold up in large, critical systems.",
+            'Agents that take over repetitive work in order, finance and customer flows: they read data, look things up in your systems, make decisions within fixed boundaries and hand the hard cases to a person.',
         },
         {
-          title: 'Full-Stack Development',
+          title: 'MCP servers and integrations',
           description:
-            'As a full-stack developer, I build complete applications covering both frontend and backend. I use Angular and React for dynamic, responsive interfaces, and implement backend solutions with RPC and REST for efficient system communication.',
+            'I give agents safe access to your own systems through MCP servers and APIs: ERP such as e-conomic, webshops, databases and internal tools, with permissions and logging under control.',
         },
         {
-          title: 'Scalable & Distributed Architecture',
+          title: 'Context, evals and quality',
           description:
-            "Experience designing and evolving software in scaled, sharded architectures, where performance, data consistency, and operational stability matter as the system and user base grow.",
+            'CLAUDE.md, skills and hooks that teach the agent your conventions, and evals, tests and code review that catch mistakes before they reach production. That is the difference between a demo and something the team trusts.',
         },
         {
-          title: 'Reporting',
+          title: '.NET and full-stack',
           description:
-            'I develop and implement reporting tools that give real-time insight into business processes and performance. By combining automation with data-driven reporting, I help organizations make informed decisions.',
+            'The foundation under the agents: C#, ASP.NET, Entity Framework and MSSQL on the backend, Angular and React on the frontend. In my day job I lead a development team at Dalux.',
         },
         {
-          title: 'Process Optimization',
+          title: 'Scaled architecture',
           description:
-            'I optimize and automate workflows to improve efficiency and reduce manual tasks, with scripts for data handling, system integrations, and task automation.',
-        },
-        {
-          title: 'E-commerce & WordPress (freelance)',
-          description:
-            "Alongside my full-time role, I have extensive freelance experience building and maintaining e-commerce solutions, with WooCommerce and WordPress as my primary tools — from theme customization and payment integration to SEO and performance.",
+            'Experience with software in scaled, sharded architectures, where performance, data consistency and operations have to hold up as both the system and the agents working in it grow.',
         },
       ],
     },
@@ -404,11 +375,6 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     footer: {
       terms: 'Business terms',
       rights: 'All rights reserved',
-    },
-    blog: {
-      heading: 'Blog posts',
-      empty: 'No blog posts yet — check back soon.',
-      notFound: "We couldn't find that blog post.",
     },
   },
 };

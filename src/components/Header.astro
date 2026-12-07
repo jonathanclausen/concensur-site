@@ -12,7 +12,6 @@ const current = Astro.url.pathname;
 
 const links = [
   { href: `${p}/`, label: tr.nav.home, exact: true },
-  { href: `${p}/blog/`, label: tr.nav.blog, exact: false },
   { href: `${p}/#contact`, label: lang === 'en' ? 'Contact' : 'Kontakt', exact: true, hideSmall: true },
 ];
 const isActive = (href: string, exact: boolean) => (exact ? current === href : current.startsWith(href));

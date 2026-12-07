@@ -4,8 +4,6 @@ import ContactForm from './ContactForm.astro';
 import { t, prefix, type Lang } from '../i18n';
 import { EMPLOYERS, CLIENTS } from '../data/companies';
 import { SITE } from '../data/site';
-import { BLOG_POSTS } from '../data/blog';
-import { POST_META } from '../data/posts-meta';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -15,14 +13,12 @@ const en = lang === 'en';
 
 const yearsExperience = new Date().getFullYear() - SITE.freelanceSince;
 const companiesCount = 8;
-const posts = [...BLOG_POSTS[lang]].sort((a, b) => POST_META[b.slug].published.localeCompare(POST_META[a.slug].published));
-const dateFmt = new Intl.DateTimeFormat(en ? 'en-GB' : 'da-DK', { day: 'numeric', month: 'short', year: 'numeric' });
 
 const [lead, ...skills] = tr.competencies.items;
 // Highlight the business outcome in the headline.
 const highlight = en ? 'moves your business' : 'driver din forretning';
 const [titleBefore, titleAfter] = tr.hero.title.includes(highlight) ? tr.hero.title.split(highlight) : [tr.hero.title, undefined];
-const leadTags = ['Claude Code', 'MCP', 'LLM tool use', en ? 'review & test' : 'review & test'];
+const leadTags = ['Claude Code', 'MCP', 'Agent SDK', 'evals', en ? 'review & test' : 'review & test'];
 
 // Example agent session shown in the hero. Each line is a list of [class, text] spans.
 const session: [string, string][][] = [
@@ -156,22 +152,6 @@ const session: [string, string][][] = [
   </div>
 </section>
 
-<!-- Latest posts -->
-<section class="border-b border-line" aria-labelledby="posts-title">
-  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-    <SectionHeading id="posts-title" eyebrow={tr.nav.blog} title={tr.blog.heading} />
-    <div class="grid gap-5 md:grid-cols-3">
-      {posts.map((post) => (
-        <article class="relative flex flex-col gap-3 rounded-xl border border-line bg-panel p-[22px] transition-colors hover:border-accent">
-          <p class="font-mono text-xs text-muted"><time datetime={POST_META[post.slug].published}>{dateFmt.format(new Date(POST_META[post.slug].published))}</time></p>
-          <h3 class="text-lg font-semibold leading-snug text-fg"><a href={`${p}/blog/${post.slug}/`} class="after:absolute after:inset-0">{post.title}</a></h3>
-          <p class="mt-auto font-mono text-[13px] text-accent" aria-hidden="true">{en ? 'Read post →' : 'Læs indlægget →'}</p>
-        </article>
-      ))}
-    </div>
-  </div>
-</section>
-
 <!-- Contact -->
 <section id="contact" class="scroll-mt-20" aria-labelledby="contact-title">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2">
@@ -181,8 +161,6 @@ const session: [string, string][][] = [
       <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-xl border border-line bg-panel px-6 py-5">
         <dt class="text-muted">{en ? 'Email' : 'Mail'}</dt>
         <dd><a class="font-mono text-accent hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-        <dt class="text-muted">{en ? 'Phone' : 'Telefon'}</dt>
-        <dd><a class="font-mono text-accent hover:underline" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></dd>
       </dl>
       <p class="mt-4 text-sm text-muted">{tr.contact.orForm}</p>
     </div>

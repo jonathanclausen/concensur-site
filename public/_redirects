@@ -1,12 +1,15 @@
-# Old WordPress URLs -> new site. Content URLs (/, /blog/..., /project/...) are unchanged.
-/blog/author/*            /blog/                 301
-/author/*                 /blog/                 301
-/feed                     /rss.xml               301
-/feed/                    /rss.xml               301
-/blog/feed                /rss.xml               301
-/blog/feed/               /rss.xml               301
-/comments/feed/           /rss.xml               301
-/blog/:slug/feed/         /blog/:slug/           301
+# Old WordPress URLs -> new site. The blog and case pages were removed; their URLs go to the front page.
+/blog                     /                      301
+/blog/                    /                      301
+/blog/*                   /                      301
+/en/blog                  /en/                   301
+/en/blog/                 /en/                   301
+/en/blog/*                /en/                   301
+/author/*                 /                      301
+/feed                     /                      301
+/feed/                    /                      301
+/comments/feed/           /                      301
+/rss.xml                  /                      301
 /sitemap.xml              /sitemap-index.xml     301
 /sitemap_index.xml        /sitemap-index.xml     301
 /post-sitemap.xml         /sitemap-index.xml     301
@@ -17,18 +20,8 @@
 /wp-sitemap.xml           /sitemap-index.xml     301
 /forretningsbetingelser   /                      302
 /forretningsbetingelser/  /                      302
-
-# Case pages were replaced by the "Har arbejdet med" section on the front page
 /project/                 /#worked-with          301
 /project/*                /#worked-with          301
-
-# Slugs used by the unpublished Angular version
-/blog/yahoo-finance-google-sheets/   /blog/yahoo-finance-aktiepriser-i-google-sheets/   301
-/blog/vies-eu-vat-validering/        /blog/automatisk-validering-af-eu-momsnumre-via-vies-en-case-med-erp-integration-og-sign-up-optimering/   301
-/blog/wordpress-caching-seo/         /blog/optimer-wordpress-hastighed-og-seo-med-caching/   301
-/en/blog/yahoo-finance-google-sheets/   /en/blog/yahoo-finance-aktiepriser-i-google-sheets/   301
-/en/blog/vies-eu-vat-validering/        /en/blog/automatisk-validering-af-eu-momsnumre-via-vies-en-case-med-erp-integration-og-sign-up-optimering/   301
-/en/blog/wordpress-caching-seo/         /en/blog/optimer-wordpress-hastighed-og-seo-med-caching/   301
 
 # Images from the WordPress site that pages and Google Images referenced (resized variants -> original)
 /wp-content/uploads/2018/12/concensur_logo.png  /images/legacy/2018/12/concensur_logo.png  301

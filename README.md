@@ -1,6 +1,6 @@
 # concensur.dk
 
-Portfolio og blog for Concensur (Jonathan Clausen). Statisk site bygget med [Astro](https://astro.build) og hostet på Cloudflare Workers (statiske filer).
+Portfolio for Concensur (Jonathan Clausen). Statisk site bygget med [Astro](https://astro.build) og hostet på Cloudflare Workers (statiske filer).
 
 ## Kom i gang
 
@@ -17,14 +17,11 @@ npm run check:urls # tjekker at alle gamle WordPress-URL'er svarer (kør mod `np
 | Sti | Indhold |
 | --- | --- |
 | `src/data/i18n.ts` | Alle tekster på forsiden (dansk og engelsk), cases og karriere |
-| `src/data/blog.ts` | Blogindlæg (dansk og engelsk) |
-| `src/data/posts-meta.ts` | Datoer, kategorier og meta descriptions pr. indlæg |
-| `src/data/projects.ts` | Case-sider: slug, datoer, kategorier, kundelink, skærmbillede |
-| `src/assets/projects/`, `src/assets/blog/` | Billeder; filnavn = `image` i projects.ts eller blog-slug |
+| `src/data/companies.ts` | Virksomheder i "Har arbejdet med" |
 | `public/_redirects` | 301-redirects fra gamle WordPress-stier |
 | `src/lib/schema.ts` | JSON-LD (Person, ProfessionalService, BlogPosting, CreativeWork, BreadcrumbList) |
 
-URL'erne er bevidst identiske med det gamle WordPress-site (`/blog/<slug>/`, `/project/<slug>/`, afsluttende skråstreg).
+Gamle WordPress-URL'er (blog, cases, feeds) sendes videre med 301 via `public/_redirects`.
 
 ## Udgivelse
 

@@ -3,8 +3,6 @@ export const SITE = {
   name: 'Concensur',
   person: 'Jonathan Clausen',
   email: 'jc@concensur.dk',
-  phone: '+45 60 18 47 97',
-  phoneHref: '+4560184797',
   cvr: '40069674',
   cvrDisplay: '40 06 96 74',
   linkedin: 'https://www.linkedin.com/in/jonathan-clausen/',

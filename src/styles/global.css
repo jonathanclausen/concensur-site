@@ -85,3 +85,19 @@ html { color-scheme: dark; scroll-behavior: smooth; background: var(--color-bg);
   .term-line { animation: term-in .35s ease-out backwards; animation-delay: calc(var(--i) * 250ms); }
   .term-cursor { animation: blink 1s steps(1) infinite; }
 }
+
+/* Hero and contact backdrops: a warm glow and a faint grid that fades out. */
+.hero-bg {
+  background:
+    radial-gradient(60% 55% at 80% 35%, rgb(240 177 62 / 0.13), transparent 70%),
+    radial-gradient(40% 40% at 10% 0%, rgb(143 179 255 / 0.08), transparent 70%),
+    linear-gradient(var(--color-line) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px) 0 0 / 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 85%);
+  opacity: .9;
+}
+.contact-bg { background: radial-gradient(50% 60% at 75% 50%, rgb(240 177 62 / 0.10), transparent 70%); }
+.lead-card::after {
+  content: ''; position: absolute; inset: auto -20% -60% auto; width: 60%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(240 177 62 / 0.18), transparent 65%); pointer-events: none;
+}

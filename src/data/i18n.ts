@@ -98,7 +98,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         {
           title: 'Agentic engineering',
           description:
-            'Jeg arbejder dagligt med AI-kodeagenter som Claude Code og hjælper teams med at få dem til at levere kode, der holder i produktion: kontekst og instruktioner til kodebasen, MCP-integrationer til egne systemer, og review- og testprocesser omkring agenternes arbejde. Jeg bygger også agentbaserede løsninger, hvor LLM\'er med værktøjskald automatiserer forretningsprocesser fra ende til anden.',
+            'Jeg arbejder dagligt med AI-kodeagenter på tværs af modeller og værktøjer og hjælper teams med at få dem til at levere kode, der holder i produktion: kontekst og instruktioner til kodebasen, MCP-integrationer til egne systemer, og review- og testprocesser omkring agenternes arbejde. Jeg bygger også agentbaserede løsninger, hvor LLM\'er med værktøjskald automatiserer forretningsprocesser fra ende til anden.',
         },
         {
           title: 'AI-agenter i forretningen',
@@ -111,9 +111,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Jeg giver agenterne sikker adgang til jeres egne systemer via MCP-servere og API\'er: ERP som e-conomic, webshops, databaser og interne værktøjer, med styr på rettigheder og logning.',
         },
         {
+          title: 'RAG og vektordatabaser',
+          description:
+            'Agenter og chatbots, der svarer ud fra jeres egne dokumenter, manualer og data: embeddings, vektordatabaser, hybrid søgning og reranking, så svarene er præcise og kan spores tilbage til kilden.',
+        },
+        {
           title: 'Kontekst, evals og kvalitet',
           description:
-            'CLAUDE.md, skills og hooks, der lærer agenten jeres konventioner, og evals, tests og code review, der fanger fejl, før de når produktion. Det er forskellen på en demo og noget, teamet stoler på.',
+            'Instruktionsfiler, skills og hooks, der lærer agenten jeres konventioner, og evals, tests og code review, der fanger fejl, før de når produktion. Det er forskellen på en demo og noget, teamet stoler på.',
         },
         {
           title: '.NET og full-stack',
@@ -250,7 +255,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         {
           title: 'Agentic engineering',
           description:
-            'I work with AI coding agents like Claude Code every day and help teams get them to ship code that holds up in production: context and instructions for the codebase, MCP integrations with in-house systems, and review and test processes around the agents\' work. I also build agent-based solutions where LLMs with tool calling automate business processes end to end.',
+            'I work with AI coding agents across models and tools every day and help teams get them to ship code that holds up in production: context and instructions for the codebase, MCP integrations with in-house systems, and review and test processes around the agents\' work. I also build agent-based solutions where LLMs with tool calling automate business processes end to end.',
         },
         {
           title: 'AI agents in the business',
@@ -263,9 +268,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'I give agents safe access to your own systems through MCP servers and APIs: ERP such as e-conomic, webshops, databases and internal tools, with permissions and logging under control.',
         },
         {
+          title: 'RAG and vector databases',
+          description:
+            'Agents and chatbots that answer from your own documents, manuals and data: embeddings, vector databases, hybrid search and reranking, so answers are accurate and can be traced back to the source.',
+        },
+        {
           title: 'Context, evals and quality',
           description:
-            'CLAUDE.md, skills and hooks that teach the agent your conventions, and evals, tests and code review that catch mistakes before they reach production. That is the difference between a demo and something the team trusts.',
+            'Instruction files, skills and hooks that teach the agent your conventions, and evals, tests and code review that catch mistakes before they reach production. That is the difference between a demo and something the team trusts.',
         },
         {
           title: '.NET and full-stack',

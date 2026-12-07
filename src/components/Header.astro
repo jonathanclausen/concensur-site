@@ -1,0 +1,49 @@
+---
+import { t, prefix, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  alternates: { lang: Lang; path: string }[];
+}
+const { lang, alternates } = Astro.props;
+const tr = t(lang);
+const p = prefix(lang);
+const current = Astro.url.pathname;
+
+const links = [
+  { href: `${p}/`, label: tr.nav.home, exact: true },
+  { href: `${p}/#contact`, label: lang === 'en' ? 'Contact' : 'Kontakt', exact: true, hideSmall: true },
+];
+const isActive = (href: string, exact: boolean) => (exact ? current === href : current.startsWith(href));
+
+const daHref = alternates.find((a) => a.lang === 'da')?.path ?? '/';
+const enHref = alternates.find((a) => a.lang === 'en')?.path ?? '/en/';
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6" aria-label={lang === 'en' ? 'Main' : 'Hovedmenu'}>
+    <a href={`${p}/`} class="font-mono text-[15px] font-medium text-fg" aria-label="Concensur">concensur<span class="text-accent">.</span></a>
+
+    <div class="flex items-center gap-4 sm:gap-6">
+      <ul class="flex gap-4 text-sm font-medium text-muted sm:gap-6">
+        {links.map((l) => (
+          <li class:list={[l.hideSmall && 'hidden sm:block']}>
+            <a
+              href={l.href}
+              aria-current={isActive(l.href, l.exact) ? 'page' : undefined}
+              class:list={['py-1 transition-colors hover:text-fg', isActive(l.href, l.exact) && 'text-fg']}
+            >{l.label}</a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">
+        <a href={daHref} hreflang="da" lang="da" aria-label="Dansk" aria-current={lang === 'da' ? 'true' : undefined}
+           class:list={['px-1 hover:text-fg', lang === 'da' && 'font-medium text-fg']}>DA</a>
+        <span aria-hidden="true">|</span>
+        <a href={enHref} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}
+           class:list={['px-1 hover:text-fg', lang === 'en' && 'font-medium text-fg']}>EN</a>
+      </div>
+    </div>
+  </nav>
+</header>

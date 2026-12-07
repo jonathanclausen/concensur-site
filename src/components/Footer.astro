@@ -1,0 +1,22 @@
+---
+import { t, type Lang } from '../i18n';
+import { SITE } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-4 py-6 font-mono text-xs text-muted sm:flex-row sm:px-6">
+    <p>&copy; {SITE.name} {year} &middot; {tr.footer.rights}</p>
+    <p class="flex flex-wrap items-center gap-x-2">
+      <span>CVR: {SITE.cvrDisplay}</span>
+      <span aria-hidden="true">&middot;</span>
+      <a href={`mailto:${SITE.email}`} class="hover:text-fg">{SITE.email}</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href={SITE.linkedin} rel="me noopener" target="_blank" class="hover:text-fg">LinkedIn</a>
+    </p>
+  </div>
+</footer>

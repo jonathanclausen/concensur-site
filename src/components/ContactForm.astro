@@ -1,0 +1,77 @@
+---
+import { t, type Lang } from '../i18n';
+import { SITE } from '../data/site';
+
+interface Props { lang: Lang; subject?: string }
+const { lang, subject = 'Ny henvendelse fra concensur.dk' } = Astro.props;
+const c = t(lang).contact;
+const input =
+  'w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-[15px] text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none';
+---
+
+<form
+  data-contact-form
+  data-submitting={c.formSubmitting}
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  class="space-y-4 rounded-xl border border-line bg-panel p-6 text-left"
+>
+  <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="concensur.dk" />
+  <!-- Honeypot: bots fill it, people never see it -->
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="cf-name" class="mb-1.5 block font-mono text-xs text-muted">{c.formName}</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" class={input} />
+    </div>
+    <div>
+      <label for="cf-email" class="mb-1.5 block font-mono text-xs text-muted">{c.formEmail}</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required class={input} />
+    </div>
+  </div>
+  <div>
+    <label for="cf-message" class="mb-1.5 block font-mono text-xs text-muted">{c.formMessage}</label>
+    <textarea id="cf-message" name="message" rows="4" required placeholder={c.formMessagePlaceholder} class={`${input} resize-y`}></textarea>
+  </div>
+  <button type="submit"
+          class="rounded-lg bg-accent px-6 py-2.5 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">
+    {c.formSubmit}
+  </button>
+  <p data-success class="hidden text-sm font-medium text-ok" role="status">{c.formSuccess}</p>
+  <p data-error class="hidden text-sm font-medium text-rose-400" role="alert">{c.formError}</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const label = button.textContent;
+      const ok = form.querySelector('[data-success]')!;
+      const err = form.querySelector('[data-error]')!;
+      ok.classList.add('hidden');
+      err.classList.add('hidden');
+      button.disabled = true;
+      button.textContent = form.dataset.submitting ?? '...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false) throw new Error('send failed');
+        form.reset();
+        ok.classList.remove('hidden');
+      } catch {
+        err.classList.remove('hidden');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  });
+</script>

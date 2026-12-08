@@ -65,58 +65,58 @@ export interface Translations {
 export const TRANSLATIONS: Record<Lang, Translations> = {
   da: {
     seo: {
-      homeTitle: 'Concensur | Automatisering og integrationer med AI-agenter',
+      homeTitle: 'Concensur | AI-agenter, procesautomatisering og integrationer',
       homeDescription:
-        'Jonathan Clausen automatiserer manuelle opgaver i ordre-, økonomi- og kundeflows med AI-agenter og integrationer til de systemer, I allerede bruger: økonomisystem, webshop, CRM, lager og egne løsninger.',
+        'Jonathan Clausen designer og bygger AI-agenter og integrationer, der automatiserer forretningskritiske processer på tværs af ERP, CRM, webshop og egne systemer, med erfaring fra distribuerede systemer i stor skala.',
     },
     nav: { home: 'Forside', services: 'Ydelser', about: 'Om mig', cta: 'Book en snak' },
     hero: {
-      eyebrow: 'Automatisering · integrationer · AI-agenter',
-      title: 'Automatisér det manuelle arbejde, der stjæler jeres tid.',
-      highlight: 'manuelle arbejde',
+      eyebrow: 'AI-agenter · procesautomatisering · integrationer',
+      title: 'AI-agenter i drift. På tværs af jeres systemer.',
+      highlight: 'i drift',
       description:
-        'Jeg bygger AI-agenter og integrationer, der klarer de gentagne opgaver i ordre-, økonomi- og kundeflows, koblet til de systemer, I allerede bruger, uanset om det er økonomisystem, webshop, CRM eller jeres egne løsninger. Det svære sendes stadig videre til en medarbejder. Til daglig leder jeg et udviklerteam hos Dalux. Gennem Concensur bygger jeg løsninger for mindre og mellemstore virksomheder.',
+        'Jeg designer og bygger AI-agenter og integrationer, der automatiserer forretningskritiske processer på tværs af ERP, CRM, webshop, databaser og egne systemer, også de ældre. Til daglig er jeg Team Lead hos Dalux og arbejder med distribuerede systemer i stor skala. Jeg bygger med de samme krav: datakvalitet, sikkerhed, overvågning og et menneske i loopet, hvor beslutningerne er dyre.',
       cta: 'Book en uforpligtende snak',
-      ctaSecondary: 'Se hvad jeg kan hjælpe med',
+      ctaSecondary: 'Se hvad jeg bygger',
       proofLabel: 'Har arbejdet med',
     },
     services: {
       eyebrow: 'Ydelser',
-      heading: 'Hvor jeg typisk sparer jer tid',
+      heading: 'Hvad jeg bygger',
       intro:
-        'Vi starter altid med én konkret opgave, måler om den bliver løst, og bygger videre derfra.',
+        'Altid med udgangspunkt i en konkret proces, målbare resultater og en løsning, jeres organisation selv kan drive videre.',
       offers: [
         {
-          audience: 'Ordrer & økonomi',
-          title: 'Automatisering af ordrer og bogføring',
+          audience: 'Processer',
+          title: 'Procesautomatisering med AI-agenter',
           description:
-            'En agent, der læser ordre-mails, fakturaer og bilag, slår kunder og varer op og opretter det i jeres økonomi- eller ordresystem. Det, der ikke passer i skabelonen, lander hos en medarbejder til godkendelse.',
+            'Agenter, der håndterer hele forløb, fra indgående mail, dokument eller ordre til bogført, besvaret eller eskaleret. Med forretningsregler, godkendelsesflow og fuld sporbarhed på hver beslutning.',
           outcomes: [
-            'Færre timer med tastearbejde hver uge',
-            'Færre fejl i ordrer og bogføring',
-            'Fuld log over alt, agenten har gjort',
+            'Ende-til-ende-automatisering, ikke enkeltstående scripts',
+            'Godkendelse og eskalering, hvor risikoen er høj',
+            'Sporbarhed på alt, agenten beslutter og gør',
           ],
         },
         {
           audience: 'Systemer',
-          title: 'Integrationer, der fjerner dobbeltarbejde',
+          title: 'Integrationsarkitektur',
           description:
-            'Webshop, økonomisystem, lager og CRM, der taler sammen, så data kun tastes ind ét sted. Bygget til at holde i drift, med overvågning og besked, hvis noget fejler.',
+            'Robuste integrationer mellem ERP, CRM, webshop, lager og egne systemer, også ældre løsninger uden moderne API\'er. Designet til at tåle fejl med køer, retries, idempotens og overvågning.',
           outcomes: [
-            'Alle systemer med et API, også jeres egne',
-            'Data, der passer på tværs af systemerne',
-            'Rettigheder og logning i orden fra start',
+            'Ét konsistent billede af data på tværs af systemer',
+            'Tåler nedetid, fejl og høje volumener',
+            'Sikker adgang for agenter via MCP og API\'er',
           ],
         },
         {
-          audience: 'Viden & support',
-          title: 'En assistent, der kender jeres forretning',
+          audience: 'Data & viden',
+          title: 'AI på jeres egne data',
           description:
-            'En AI-assistent, der svarer kunder eller kolleger ud fra jeres egne manualer, produktdata og tidligere sager, og som altid viser, hvor svaret kommer fra.',
+            'Assistenter og søgning bygget på jeres dokumenter, sager og data, med rettighedsstyring, kildehenvisning og målt svarkvalitet, før løsningen møder kunder eller medarbejdere.',
           outcomes: [
-            'Hurtigere svar i kundeservice',
-            'Svar med kilde, så de kan tjekkes',
-            'I bestemmer, hvad den har adgang til',
+            'Respekterer jeres eksisterende adgangsrettigheder',
+            'Svar med kilde, der kan efterprøves',
+            'Kvalitet målt med evals, ikke mavefornemmelse',
           ],
         },
       ],
@@ -137,7 +137,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       currentLabel: 'Nu',
       items: [
         { company: 'Dalux', role: 'Team Lead', date: '2025 –', description: 'Leder et udviklerteam og er fortsat med i det tekniske arbejde på skalerede .NET-systemer.', current: true },
-        { company: 'Concensur', role: 'Selvstændig udvikler', date: '2019 –', description: 'Automatisering, integrationer og systemudvikling for mindre og mellemstore virksomheder.', current: true },
+        { company: 'Concensur', role: 'Selvstændig udvikler', date: '2019 –', description: 'Procesautomatisering, integrationsarkitektur og systemudvikling for virksomheder.', current: true },
         { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Udvikling i en skaleret, distribueret arkitektur.', current: false },
         { company: 'cBrain', role: 'Software Developer', date: '2021 – 2023', description: 'R&D på integrationer og processer i F2-platformen: DSL, DevOps-pipelines, REST API og et BDD-testframework.', current: false },
       ],
@@ -148,7 +148,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       role: 'Datalog · Team Lead hos Dalux · Concensur',
       text: [
         'Jeg er datalog fra Københavns Universitet og har bygget software professionelt siden 2019. Til daglig leder jeg et udviklerteam hos Dalux, hvor vi arbejder i en skaleret arkitektur, som skal holde, når der kommer mere data, flere brugere og flere agenter til.',
-        'Den erfaring tager jeg med ud til mindre virksomheder gennem Concensur. Jeg kan lide opgaver, hvor man kan pege på det manuelle arbejde, der forsvinder, og jeg siger det gerne, hvis en agent ikke er det rigtige svar.',
+        'Gennem Concensur bruger jeg den erfaring på virksomheder, der vil automatisere for alvor. Jeg kan lide opgaver, hvor man kan måle effekten bagefter, og jeg siger det gerne, hvis en agent ikke er det rigtige svar.',
       ],
       facts: [
         { label: 'Uddannelse', value: 'Datalog, KU' },
@@ -158,7 +158,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     contact: {
       eyebrow: 'Kontakt',
-      heading: 'Hvad tager for meget tid hos jer i dag?',
+      heading: 'Hvilken proces koster jer mest i dag?',
       intro: 'Skriv et par linjer om opgaven. Så vender jeg tilbage med et ærligt bud på, om en agent eller en integration kan løse den, og hvad det kræver.',
       points: ['Første samtale er uforpligtende', 'Jeg svarer typisk inden for en hverdag', 'Du taler med den, der bygger løsningen'],
       orMail: 'Eller skriv direkte',
@@ -166,7 +166,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       formName: 'Navn',
       formEmail: 'E-mailadresse',
       formMessage: 'Hvad drejer det sig om?',
-      formMessagePlaceholder: 'Fx: Vi bruger to timer om dagen på at taste ordrer fra mails ind i økonomisystemet.',
+      formMessagePlaceholder: 'Fx: Vi modtager 300 ordrer om ugen som mail og PDF, og de tastes manuelt ind i ERP.',
       formSubmit: 'Send besked',
       formSubmitting: 'Sender...',
       formSuccess: 'Tak for din besked! Jeg vender tilbage hurtigst muligt.',
@@ -176,46 +176,46 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
   },
   en: {
     seo: {
-      homeTitle: 'Concensur | Automation and integrations with AI agents',
+      homeTitle: 'Concensur | AI agents, process automation and integrations',
       homeDescription:
-        'Jonathan Clausen automates manual work in order, finance and customer flows with AI agents and integrations to your ERP, webshop and in-house systems.',
+        'Jonathan Clausen designs and builds AI agents and integrations that automate business-critical processes across ERP, CRM, webshop and in-house systems, drawing on experience with distributed systems at scale.',
     },
     nav: { home: 'Home', services: 'Services', about: 'About', cta: 'Book a call' },
     hero: {
-      eyebrow: 'Automation · integrations · AI agents',
-      title: 'Automate the manual work that eats your time.',
-      highlight: 'manual work',
+      eyebrow: 'AI agents · process automation · integrations',
+      title: 'AI agents in production. Across your systems.',
+      highlight: 'in production',
       description:
-        'I build AI agents and integrations that handle the repetitive work in order, finance and customer flows, connected to the systems you already use, such as your ERP and webshop. The hard cases still go to a person. In my day job I lead a development team at Dalux. Through Concensur I build solutions for small and mid-sized companies.',
+        'I design and build AI agents and integrations that automate business-critical processes across ERP, CRM, webshop, databases and in-house systems, including the older ones. In my day job I am Team Lead at Dalux, working with distributed systems at scale. I build to the same standard: data quality, security, monitoring and a person in the loop where decisions are costly.',
       cta: 'Book a no-obligation call',
-      ctaSecondary: 'See how I can help',
+      ctaSecondary: 'See what I build',
       proofLabel: 'Worked with',
     },
     services: {
       eyebrow: 'Services',
-      heading: 'Where I typically save you time',
-      intro: 'We always start with one concrete task, measure whether it gets solved, and build from there.',
+      heading: 'What I build',
+      intro: 'Always grounded in a concrete process, measurable results and a solution your organisation can run on its own.',
       offers: [
         {
-          audience: 'Orders & finance',
-          title: 'Automated orders and bookkeeping',
+          audience: 'Processes',
+          title: 'Process automation with AI agents',
           description:
-            'An agent that reads order emails, invoices and receipts, looks up customers and products and enters them in your ERP. Anything that does not fit the template goes to a person for approval.',
-          outcomes: ['Fewer hours of data entry every week', 'Fewer errors in orders and bookkeeping', 'A full log of everything the agent did'],
+            'Agents that handle the whole flow, from incoming email, document or order to booked, answered or escalated. With business rules, approval flows and full traceability on every decision.',
+          outcomes: ['End-to-end automation, not one-off scripts', 'Approval and escalation where the risk is high', 'Traceability on everything the agent decides and does'],
         },
         {
           audience: 'Systems',
-          title: 'Integrations that remove double work',
+          title: 'Integration architecture',
           description:
-            'Webshop, ERP, inventory and CRM that talk to each other, so data is entered in one place only. Built to hold up in production, with monitoring and alerts if something fails.',
-          outcomes: ['Any system with an API, including your own', 'Data that matches across systems', 'Permissions and logging sorted from day one'],
+            'Robust integrations between ERP, CRM, webshop, inventory and in-house systems, including older ones without modern APIs. Designed to tolerate failure with queues, retries, idempotency and monitoring.',
+          outcomes: ['One consistent view of data across systems', 'Tolerates downtime, errors and high volumes', 'Secure access for agents through MCP and APIs'],
         },
         {
-          audience: 'Knowledge & support',
-          title: 'An assistant that knows your business',
+          audience: 'Data & knowledge',
+          title: 'AI on your own data',
           description:
-            'An AI assistant that answers customers or colleagues from your own manuals, product data and past cases, and always shows where the answer came from.',
-          outcomes: ['Faster answers in customer service', 'Answers with sources, so they can be checked', 'You decide what it can access'],
+            'Assistants and search built on your documents, cases and data, with access control, source references and measured answer quality before the solution meets customers or staff.',
+          outcomes: ['Respects your existing access rights', 'Answers with sources that can be verified', 'Quality measured with evals, not gut feeling'],
         },
       ],
       stackLabel: 'Typically connects to',
@@ -235,7 +235,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       currentLabel: 'Now',
       items: [
         { company: 'Dalux', role: 'Team Lead', date: '2025 –', description: 'Leading a development team while staying hands-on with scaled .NET systems.', current: true },
-        { company: 'Concensur', role: 'Independent developer', date: '2019 –', description: 'Automation, integrations and systems development for small and mid-sized companies.', current: true },
+        { company: 'Concensur', role: 'Independent developer', date: '2019 –', description: 'Process automation, integration architecture and systems development for companies.', current: true },
         { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Development in a scaled, distributed architecture.', current: false },
         { company: 'cBrain', role: 'Software Developer', date: '2021 – 2023', description: 'R&D on integrations and processes in the F2 platform: DSL, DevOps pipelines, REST API and a BDD test framework.', current: false },
       ],
@@ -246,7 +246,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       role: 'Computer scientist · Team Lead at Dalux · Concensur',
       text: [
         "I hold a computer science degree from the University of Copenhagen and have built software professionally since 2019. In my day job I lead a development team at Dalux, working in a scaled architecture that has to hold up as data, users and agents grow.",
-        "I bring that experience to smaller companies through Concensur. I like work where you can point to the manual effort that disappears, and I'll tell you if an agent isn't the right answer.",
+        "Through Concensur I apply that experience to companies that are serious about automation. I like work where you can measure the impact afterwards, and I'll tell you if an agent isn't the right answer.",
       ],
       facts: [
         { label: 'Education', value: 'Computer science, UCPH' },
@@ -256,7 +256,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     contact: {
       eyebrow: 'Contact',
-      heading: 'What takes too much time in your business today?',
+      heading: 'Which process costs you the most today?',
       intro: "Write a few lines about the task. I'll come back with an honest take on whether an agent or an integration can solve it, and what it takes.",
       points: ['The first call is free of obligation', 'I usually reply within one working day', "You talk to the person who builds it"],
       orMail: 'Or write directly',
@@ -264,7 +264,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       formName: 'Name',
       formEmail: 'Email address',
       formMessage: 'What is it about?',
-      formMessagePlaceholder: 'E.g. we spend two hours a day typing orders from emails into our ERP.',
+      formMessagePlaceholder: 'E.g. we receive 300 orders a week as email and PDF, and they are keyed into our ERP by hand.',
       formSubmit: 'Send message',
       formSubmitting: 'Sending...',
       formSuccess: "Thanks for your message! I'll get back to you soon.",

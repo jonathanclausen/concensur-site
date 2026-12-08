@@ -18,11 +18,11 @@ const en = lang === 'en';
 const icons = [
   'M4 7h16M4 12h10M4 17h7M17 14l3 3-3 3', // orders & finance: flow
   'M9 7V4h6v3M7 7h10v6a5 5 0 0 1-10 0V7ZM12 18v3', // integrations: plug
-  'M5 5h14v10H9l-4 4V5ZM9 9h6M9 12h4', // knowledge assistant: chat
+  'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3', // own data: database
 ];
 const stack = en
-  ? ['ERP & accounting', 'Webshops', 'CRM', 'Inventory', 'Databases', 'Your own APIs', 'Email & PDF']
-  : ['Økonomi & ERP', 'Webshops', 'CRM', 'Lager', 'Databaser', 'Egne API\'er', 'Mail & PDF'];
+  ? ['ERP & accounting', 'Webshops', 'CRM', 'Inventory', 'Databases', 'Legacy systems', 'Your own APIs', 'Email & PDF']
+  : ['Økonomi & ERP', 'Webshops', 'CRM', 'Lager', 'Databaser', 'Ældre systemer', 'Egne API\'er', 'Mail & PDF'];
 const proof = [...EMPLOYERS, ...CLIENTS];
 // Highlight the business outcome in the headline.
 const highlight = tr.hero.highlight;
@@ -50,7 +50,7 @@ const session: [string, string][][] = [
         <span class="size-[7px] rounded-full bg-ok shadow-[0_0_0_3px_rgb(124_199_155/0.25)]" aria-hidden="true"></span>
         {tr.hero.eyebrow}
       </p>
-      <h1 id="hero-title" class="mt-6 text-balance text-[2.5rem] font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">{titleAfter === undefined ? titleBefore : <>{titleBefore}<span class="text-accent">{highlight}</span>{titleAfter}</>}</h1>
+      <h1 id="hero-title" class="mt-6 text-balance text-[2.5rem] font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">{titleAfter === undefined ? titleBefore : <>{titleBefore}<span class="whitespace-nowrap text-accent">{highlight}</span>{titleAfter}</>}</h1>
       <p class="mt-6 max-w-[58ch] leading-relaxed text-muted">{tr.hero.description}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#contact" class="rounded-lg bg-accent px-5 py-3 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90">{tr.hero.cta}</a>

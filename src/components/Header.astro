@@ -11,8 +11,8 @@ const p = prefix(lang);
 const current = Astro.url.pathname;
 
 const links = [
-  { href: `${p}/`, label: tr.nav.home, exact: true },
-  { href: `${p}/#contact`, label: lang === 'en' ? 'Contact' : 'Kontakt', exact: true, hideSmall: true },
+  { href: `${p}/#services`, label: tr.nav.services, exact: true, hideSmall: true },
+  { href: `${p}/#about`, label: tr.nav.about, exact: true, hideSmall: true },
 ];
 const isActive = (href: string, exact: boolean) => (exact ? current === href : current.startsWith(href));
 
@@ -37,6 +37,7 @@ const enHref = alternates.find((a) => a.lang === 'en')?.path ?? '/en/';
         ))}
       </ul>
 
+      <a href={`${p}/#contact`} class="rounded-lg bg-accent px-3.5 py-1.5 text-sm font-medium text-on-accent transition-opacity hover:opacity-90">{tr.nav.cta}</a>
       <div class="flex items-center rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">
         <a href={daHref} hreflang="da" lang="da" aria-label="Dansk" aria-current={lang === 'da' ? 'true' : undefined}
            class:list={['px-1 hover:text-fg', lang === 'da' && 'font-medium text-fg']}>DA</a>

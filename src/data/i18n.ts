@@ -1,61 +1,54 @@
 export type Lang = 'da' | 'en';
 
-
 export interface TimelineItem {
   company: string;
   role: string;
   date: string;
-  location: string;
   description: string;
   current: boolean;
 }
 
+export interface Offer {
+  audience: string;
+  title: string;
+  description: string;
+  outcomes: string[];
+}
+
 export interface Translations {
-  seo: {
-    homeTitle: string;
-    homeDescription: string;
-  };
-  nav: {
-    home: string;
-  };
+  seo: { homeTitle: string; homeDescription: string };
+  nav: { home: string; services: string; about: string; cta: string };
   hero: {
     eyebrow: string;
     title: string;
-    subtitle: string;
+    highlight: string;
     description: string;
     cta: string;
     ctaSecondary: string;
+    proofLabel: string;
   };
-  competencies: {
+  services: {
+    eyebrow: string;
     heading: string;
-    subheading: string;
-    items: { title: string; description: string }[];
+    intro: string;
+    offers: Offer[];
+    stackLabel: string;
   };
-  workedWith: {
-    heading: string;
-    subheading: string;
-    employers: string;
-    clients: string;
-  };
-  timeline: {
-    heading: string;
-    subheading: string;
-    currentLabel: string;
-    items: TimelineItem[];
-  };
+  process: { eyebrow: string; heading: string; steps: [string, string][] };
+  timeline: { heading: string; currentLabel: string; items: TimelineItem[] };
   about: {
     heading: string;
     name: string;
     role: string;
     text: string[];
-    statYears: string;
-    statCompanies: string;
-    statSince: string;
+    facts: { label: string; value: string }[];
   };
   contact: {
+    eyebrow: string;
     heading: string;
-    subheading: string;
-    orForm: string;
+    intro: string;
+    points: string[];
+    orMail: string;
     email: string;
     formName: string;
     formEmail: string;
@@ -66,325 +59,217 @@ export interface Translations {
     formSuccess: string;
     formError: string;
   };
-  footer: {
-    terms: string;
-    rights: string;
-  };
+  footer: { terms: string; rights: string };
 }
 
 export const TRANSLATIONS: Record<Lang, Translations> = {
   da: {
     seo: {
-      homeTitle: 'Concensur | Full-stack .NET-udvikler',
+      homeTitle: 'Concensur | AI-agenter, automatisering og integrationer',
       homeDescription:
-        'Softwareudvikler med speciale i full-stack .NET-udvikling i skalerede arkitekturer. Tager freelanceprojekter inden for webudvikling, e-commerce og automatisering.',
+        'Jonathan Clausen hjælper virksomheder og udviklingsteams med at sætte AI-agenter i drift: automatisering af manuelle processer, integrationer til e-conomic og jeres egne systemer, og kodeagenter, der leverer kode, der holder.',
     },
-    nav: {
-      home: 'Forside',
-    },
+    nav: { home: 'Forside', services: 'Ydelser', about: 'Om mig', cta: 'Book en snak' },
     hero: {
-      eyebrow: 'Full-stack .NET-udvikler',
-      title: 'Jeg bygger software, der driver din forretning fremad',
-      subtitle: '.NET · Full Stack · Skaleret arkitektur',
+      eyebrow: 'AI-agenter · automatisering · integrationer',
+      title: 'AI-agenter, der laver rigtigt arbejde. Ikke demoer.',
+      highlight: 'rigtigt arbejde',
       description:
-        'Jeg er softwareudvikler med speciale i full-stack .NET-udvikling i skalerede, shardede arkitekturer. Ved siden af mit daglige arbejde tager jeg freelanceprojekter inden for webudvikling, e-commerce og automatisering, hvor jeg hjælper virksomheder med at optimere deres processer og skabe robuste, skræddersyede løsninger.',
-      cta: 'Kontakt mig',
-      ctaSecondary: 'Se mine kompetencer',
+        'Jeg hjælper virksomheder og udviklingsteams med at sætte AI-agenter i drift: koblet til jeres systemer, testet mod rigtige data og med et menneske i loopet, hvor det betyder noget. Til daglig leder jeg et udviklerteam hos Dalux. Gennem Concensur bygger jeg de samme løsninger for andre.',
+      cta: 'Book en uforpligtende snak',
+      ctaSecondary: 'Se hvad jeg kan hjælpe med',
+      proofLabel: 'Har arbejdet med',
     },
-    competencies: {
-      heading: 'Kompetencer',
-      subheading: 'Hvad jeg kan hjælpe dig med',
-      items: [
+    services: {
+      eyebrow: 'Ydelser',
+      heading: 'Tre måder, jeg kan hjælpe på',
+      intro:
+        'Fælles for dem alle: vi starter med én konkret opgave, måler om den bliver løst, og bygger videre derfra.',
+      offers: [
         {
-          title: 'Agentic engineering',
+          audience: 'For virksomheder',
+          title: 'Automatisering med AI-agenter',
           description:
-            'Jeg arbejder dagligt med AI-kodeagenter på tværs af modeller og værktøjer og hjælper teams med at få dem til at levere kode, der holder i produktion: kontekst og instruktioner til kodebasen, MCP-integrationer til egne systemer, og review- og testprocesser omkring agenternes arbejde. Jeg bygger også agentbaserede løsninger, hvor LLM\'er med værktøjskald automatiserer forretningsprocesser fra ende til anden.',
+            'Agenter, der overtager det gentagne arbejde i ordre-, økonomi- og kundeflows. De læser data, slår op i jeres systemer, træffer beslutninger inden for faste rammer og sender det svære videre til en medarbejder.',
+          outcomes: [
+            'Færre manuelle tastetrin i bogføring, ordrer og support',
+            'Svar ud fra jeres egne dokumenter, med kilde på',
+            'Logning af alt, agenten gør',
+          ],
         },
         {
-          title: 'AI-agenter i forretningen',
+          audience: 'For udviklingsteams',
+          title: 'Kodeagenter, der leverer',
           description:
-            'Agenter, der overtager gentagne opgaver i ordre-, økonomi- og kundeflows: de læser data, slår op i jeres systemer, tager beslutninger inden for faste rammer og sender det svære videre til et menneske.',
+            'Jeg sætter kodeagenter op, så de kender jeres kodebase og konventioner, og bygger review- og testprocessen omkring dem. Målet er pull requests, teamet tør merge, ikke flere demoer.',
+          outcomes: [
+            'AGENTS.md og instruktionsfiler til jeres kodebase',
+            'MCP-adgang til jeres interne værktøjer',
+            'Evals, tests og review, der fanger fejl tidligt',
+          ],
         },
         {
-          title: 'MCP-servere og integrationer',
+          audience: 'For begge',
+          title: 'Integrationer og systemudvikling',
           description:
-            'Jeg giver agenterne sikker adgang til jeres egne systemer via MCP-servere og API\'er: ERP som e-conomic, webshops, databaser og interne værktøjer, med styr på rettigheder og logning.',
-        },
-        {
-          title: 'RAG og vektordatabaser',
-          description:
-            'Agenter og chatbots, der svarer ud fra jeres egne dokumenter, manualer og data: embeddings, vektordatabaser, hybrid søgning og reranking, så svarene er præcise og kan spores tilbage til kilden.',
-        },
-        {
-          title: 'Kontekst, evals og kvalitet',
-          description:
-            'Instruktionsfiler, skills og hooks, der lærer agenten jeres konventioner, og evals, tests og code review, der fanger fejl, før de når produktion. Det er forskellen på en demo og noget, teamet stoler på.',
-        },
-        {
-          title: '.NET og full-stack',
-          description:
-            'Fundamentet under agenterne: C#, ASP.NET, Entity Framework og MSSQL i backend, Angular og React i frontend. Jeg leder til daglig et udviklerteam hos Dalux.',
-        },
-        {
-          title: 'Skaleret arkitektur',
-          description:
-            'Erfaring med software i skalerede, shardede arkitekturer, hvor performance, datakonsistens og drift skal holde, når både systemet og agenterne der arbejder i det, vokser.',
+            'Fundamentet under agenterne: integrationer mellem ERP, webshop og interne systemer, og .NET-udvikling, der holder i drift. Erfaring fra skalerede, shardede arkitekturer hos Dalux.',
+          outcomes: [
+            'e-conomic, Dinero, webshops og egne API\'er',
+            'C#, ASP.NET, MSSQL, Angular og React',
+            'Rettigheder, logning og drift i orden fra start',
+          ],
         },
       ],
+      stackLabel: 'Værktøjskassen',
     },
-    workedWith: {
-      heading: 'Har arbejdet med',
-      subheading: 'Virksomheder jeg har arbejdet for og med',
-      employers: 'Ansættelser',
-      clients: 'Freelancekunder',
+    process: {
+      eyebrow: 'Sådan arbejder jeg',
+      heading: 'Fra idé til noget, teamet stoler på',
+      steps: [
+        ['Afklaring', 'Vi finder den opgave, hvor en agent eller integration sparer mest tid, og aftaler, hvordan vi måler, om den virker.'],
+        ['Prototype', 'En fungerende løsning på rigtige data inden for få dage. I ser, hvad den kan, og hvad den ikke kan.'],
+        ['Integration', 'Koblet til jeres systemer med rettigheder, logning og et menneske i loopet, hvor det giver mening.'],
+        ['Overlevering', 'Tests, evals og dokumentation, så jeres team selv kan drive og forbedre løsningen.'],
+      ],
     },
     timeline: {
       heading: 'Karriere',
-      subheading: 'Min professionelle rejse',
-      currentLabel: 'Nuværende',
+      currentLabel: 'Nu',
       items: [
-        {
-          company: 'Dalux',
-          role: 'Team Lead',
-          date: 'Jul. 2025 – nu',
-          location: 'København Ø',
-          description:
-            'Fører et udviklerteam og er fortsat aktiv i det tekniske arbejde med skalerede .NET-systemer.',
-          current: true,
-        },
-        {
-          company: 'Dalux',
-          role: 'Software Developer',
-          date: 'Sep. 2024 – jul. 2025',
-          location: 'København',
-          description: 'Udviklede software i en skaleret, shardet arkitektur hos Dalux.',
-          current: false,
-        },
-        {
-          company: 'Concensur · Freelance',
-          role: 'Software Developer',
-          date: 'Jan. 2019 – nu',
-          location: 'Region Hovedstaden',
-          description:
-            'Freelance full-stack-udvikling for en bred vifte af kunder med fokus på systemintegration, procesautomatisering og workflow-optimering.',
-          current: true,
-        },
-        {
-          company: 'cBrain',
-          role: 'Software Developer',
-          date: 'Feb. 2023 – nov. 2023',
-          location: 'København',
-          description:
-            'Del af R&D-teamet for processer og integrationer; bidrog til cBrains domænespecifikke sprog (DSL), VSCode-plugins, DevOps-pipelines og F2 REST API\'et. Tech: .NET, C#, MSSQL, ElasticSearch, REST, Node.js, TypeScript.',
-          current: false,
-        },
-        {
-          company: 'cBrain',
-          role: 'Software Developer',
-          date: 'Sep. 2022 – feb. 2023',
-          location: 'København',
-          description:
-            'Udviklede skræddersyede integrationer og løsninger oven på F2-platformen for kunder i den centrale administration, med fokus på robusthed og effektivitet i produktion.',
-          current: false,
-        },
-        {
-          company: 'cBrain',
-          role: 'Student Software Developer',
-          date: 'Jun. 2021 – sep. 2022',
-          location: 'København',
-          description:
-            'Udviklede et BDD-testframework til cBrains lavkode-sprog, ledte konverteringen af den interne DevOps-arbejdsgang til Git, og byggede en allokeringsplatform oven på Azure DevOps.',
-          current: false,
-        },
+        { company: 'Dalux', role: 'Team Lead', date: '2025 –', description: 'Leder et udviklerteam og er fortsat med i det tekniske arbejde på skalerede .NET-systemer.', current: true },
+        { company: 'Concensur', role: 'Selvstændig udvikler', date: '2019 –', description: 'Automatisering, integrationer og systemudvikling for mindre og mellemstore virksomheder.', current: true },
+        { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Udvikling i en skaleret, shardet arkitektur.', current: false },
+        { company: 'cBrain', role: 'Software Developer', date: '2021 – 2023', description: 'R&D på integrationer og processer i F2-platformen: DSL, DevOps-pipelines, REST API og et BDD-testframework.', current: false },
       ],
     },
     about: {
       heading: 'Om mig',
       name: 'Jonathan Clausen',
-      role: 'Softwareudvikler',
+      role: 'Datalog · Team Lead hos Dalux · Concensur',
       text: [
-        'Jeg er datalog uddannet fra Københavns Universitet med en passion for softwareudvikling og digital innovation. I dag arbejder jeg som full-stack .NET-udvikler hos Dalux, hvor jeg er med til at bygge software i en skaleret, shardet arkitektur. Tidligere har jeg arbejdet som softwareudvikler hos cBrain.',
-        'Siden 2019 har jeg desuden taget freelanceprojekter ved siden af mit faste arbejde, hvor jeg har haft mulighed for at bidrage til en bred vifte af projekter — fra skalerbare webapplikationer til procesautomatisering.',
-        'Med en solid teknisk baggrund og erfaring fra både store virksomheder og mindre, fleksible projekter, er jeg i stand til at håndtere både komplekse tekniske udfordringer og udviklingsprojekter med fokus på resultater.',
+        'Jeg er datalog fra Københavns Universitet og har bygget software professionelt siden 2019. Til daglig leder jeg et udviklerteam hos Dalux, hvor vi arbejder i en skaleret arkitektur, som skal holde, når der kommer mere data, flere brugere og flere agenter til.',
+        'Den erfaring tager jeg med ud til mindre virksomheder gennem Concensur. Jeg kan lide opgaver, hvor man kan pege på det manuelle arbejde, der forsvinder, og jeg siger det gerne, hvis en agent ikke er det rigtige svar.',
       ],
-      statYears: 'års erfaring',
-      statCompanies: 'virksomheder',
-      statSince: 'freelance siden',
+      facts: [
+        { label: 'Uddannelse', value: 'Datalog, KU' },
+        { label: 'Til daglig', value: 'Team Lead, Dalux' },
+        { label: 'Selvstændig siden', value: '2019' },
+      ],
     },
     contact: {
-      heading: 'Har du lyst til en samtale?',
-      subheading: 'Kontakt mig på jc@concensur.dk',
-      orForm: 'Eller via formularen.',
-      email: 'Email',
+      eyebrow: 'Kontakt',
+      heading: 'Hvad tager for meget tid hos jer i dag?',
+      intro: 'Skriv et par linjer om opgaven. Så vender jeg tilbage med et ærligt bud på, om en agent eller en integration kan løse den, og hvad det kræver.',
+      points: ['Første samtale er uforpligtende', 'Jeg svarer typisk inden for en hverdag', 'Du taler med den, der bygger løsningen'],
+      orMail: 'Eller skriv direkte',
+      email: 'Mail',
       formName: 'Navn',
       formEmail: 'E-mailadresse',
-      formMessage: 'Besked',
-      formMessagePlaceholder: 'Fortæl mig om dit projekt...',
-      formSubmit: 'Send',
+      formMessage: 'Hvad drejer det sig om?',
+      formMessagePlaceholder: 'Fx: Vi bruger to timer om dagen på at taste ordrer fra mails ind i e-conomic.',
+      formSubmit: 'Send besked',
       formSubmitting: 'Sender...',
       formSuccess: 'Tak for din besked! Jeg vender tilbage hurtigst muligt.',
       formError: 'Der gik noget galt. Prøv igen, eller skriv direkte til jc@concensur.dk.',
     },
-    footer: {
-      terms: 'Forretningsbetingelser',
-      rights: 'Alle rettigheder forbeholdes',
-    },
+    footer: { terms: 'Forretningsbetingelser', rights: 'Alle rettigheder forbeholdes' },
   },
   en: {
     seo: {
-      homeTitle: 'Concensur | Full-stack .NET Developer',
+      homeTitle: 'Concensur | AI agents, automation and integrations',
       homeDescription:
-        'Software developer specializing in full-stack .NET development within scaled architectures. Available for freelance projects in web development, e-commerce, and automation.',
+        'Jonathan Clausen helps companies and development teams put AI agents into production: automating manual processes, integrating with your ERP and in-house systems, and coding agents that ship code you can trust.',
     },
-    nav: {
-      home: 'Home',
-    },
+    nav: { home: 'Home', services: 'Services', about: 'About', cta: 'Book a call' },
     hero: {
-      eyebrow: 'Full-stack .NET Developer',
-      title: 'I build software that moves your business forward',
-      subtitle: '.NET · Full Stack · Scalable Architecture',
+      eyebrow: 'AI agents · automation · integrations',
+      title: 'AI agents that do real work. Not demos.',
+      highlight: 'real work',
       description:
-        "I'm a software developer specializing in full-stack .NET development within scaled, sharded architectures. Alongside my day-to-day work, I take on freelance projects in web development, e-commerce, and automation, helping businesses optimize their processes and build robust, tailored solutions.",
-      cta: 'Contact me',
-      ctaSecondary: 'See my skills',
+        'I help companies and development teams put AI agents into production: connected to your systems, tested on real data, with a person in the loop where it matters. In my day job I lead a development team at Dalux. Through Concensur I build the same kind of solutions for others.',
+      cta: 'Book a no-obligation call',
+      ctaSecondary: 'See how I can help',
+      proofLabel: 'Worked with',
     },
-    competencies: {
-      heading: 'Competencies',
-      subheading: 'What I can help you with',
-      items: [
+    services: {
+      eyebrow: 'Services',
+      heading: 'Three ways I can help',
+      intro: 'Common to all of them: we start with one concrete task, measure whether it gets solved, and build from there.',
+      offers: [
         {
-          title: 'Agentic engineering',
+          audience: 'For companies',
+          title: 'Automation with AI agents',
           description:
-            'I work with AI coding agents across models and tools every day and help teams get them to ship code that holds up in production: context and instructions for the codebase, MCP integrations with in-house systems, and review and test processes around the agents\' work. I also build agent-based solutions where LLMs with tool calling automate business processes end to end.',
+            'Agents that take over the repetitive work in order, finance and customer flows. They read data, look things up in your systems, make decisions within fixed boundaries and hand the hard cases to a person.',
+          outcomes: ['Fewer manual steps in bookkeeping, orders and support', 'Answers from your own documents, with sources', 'Everything the agent does is logged'],
         },
         {
-          title: 'AI agents in the business',
+          audience: 'For development teams',
+          title: 'Coding agents that ship',
           description:
-            'Agents that take over repetitive work in order, finance and customer flows: they read data, look things up in your systems, make decisions within fixed boundaries and hand the hard cases to a person.',
+            'I set up coding agents so they know your codebase and conventions, and build the review and test process around them. The goal is pull requests your team is happy to merge, not more demos.',
+          outcomes: ['AGENTS.md and instruction files for your codebase', 'MCP access to your internal tools', 'Evals, tests and review that catch mistakes early'],
         },
         {
-          title: 'MCP servers and integrations',
+          audience: 'For both',
+          title: 'Integrations and systems development',
           description:
-            'I give agents safe access to your own systems through MCP servers and APIs: ERP such as e-conomic, webshops, databases and internal tools, with permissions and logging under control.',
-        },
-        {
-          title: 'RAG and vector databases',
-          description:
-            'Agents and chatbots that answer from your own documents, manuals and data: embeddings, vector databases, hybrid search and reranking, so answers are accurate and can be traced back to the source.',
-        },
-        {
-          title: 'Context, evals and quality',
-          description:
-            'Instruction files, skills and hooks that teach the agent your conventions, and evals, tests and code review that catch mistakes before they reach production. That is the difference between a demo and something the team trusts.',
-        },
-        {
-          title: '.NET and full-stack',
-          description:
-            'The foundation under the agents: C#, ASP.NET, Entity Framework and MSSQL on the backend, Angular and React on the frontend. In my day job I lead a development team at Dalux.',
-        },
-        {
-          title: 'Scaled architecture',
-          description:
-            'Experience with software in scaled, sharded architectures, where performance, data consistency and operations have to hold up as both the system and the agents working in it grow.',
+            'The foundation under the agents: integrations between ERP, webshop and in-house systems, and .NET development that holds up in production. Experience from scaled, sharded architectures at Dalux.',
+          outcomes: ['ERP, webshops and your own APIs', 'C#, ASP.NET, MSSQL, Angular and React', 'Permissions, logging and operations sorted from day one'],
         },
       ],
+      stackLabel: 'Toolbox',
     },
-    workedWith: {
-      heading: 'Worked with',
-      subheading: 'Companies I have worked for and with',
-      employers: 'Employers',
-      clients: 'Freelance clients',
+    process: {
+      eyebrow: 'How I work',
+      heading: 'From idea to something your team trusts',
+      steps: [
+        ['Map', 'We find the task where an agent or integration saves the most time, and agree how we will measure that it works.'],
+        ['Prototype', 'A working solution on real data within days. You see what it can do, and what it cannot.'],
+        ['Connect', 'Connected to your systems with permissions, logging and a person in the loop where it makes sense.'],
+        ['Hand over', 'Tests, evals and documentation so your team can run and improve it yourselves.'],
+      ],
     },
     timeline: {
       heading: 'Career',
-      subheading: 'My professional journey',
-      currentLabel: 'Current',
+      currentLabel: 'Now',
       items: [
-        {
-          company: 'Dalux',
-          role: 'Team Lead',
-          date: 'Jul 2025 – Present',
-          location: 'Copenhagen Ø',
-          description:
-            'Leading a development team while staying hands-on with the technical work on scaled .NET systems.',
-          current: true,
-        },
-        {
-          company: 'Dalux',
-          role: 'Software Developer',
-          date: 'Sep 2024 – Jul 2025',
-          location: 'Copenhagen',
-          description: 'Developed software within a scaled, sharded architecture at Dalux.',
-          current: false,
-        },
-        {
-          company: 'Concensur · Freelance',
-          role: 'Software Developer',
-          date: 'Jan 2019 – Present',
-          location: 'Capital Region, Denmark',
-          description:
-            'Freelance full-stack development for a wide range of clients, focused on system integration, process automation, and workflow optimization.',
-          current: true,
-        },
-        {
-          company: 'cBrain',
-          role: 'Software Developer',
-          date: 'Feb 2023 – Nov 2023',
-          location: 'Copenhagen',
-          description:
-            "Part of the R&D team for processes and integrations; contributed to cBrain's proprietary DSL, VSCode plugins, DevOps pipelines, and the F2 REST API. Tech: .NET, C#, MSSQL, ElasticSearch, REST, Node.js, TypeScript.",
-          current: false,
-        },
-        {
-          company: 'cBrain',
-          role: 'Software Developer',
-          date: 'Sep 2022 – Feb 2023',
-          location: 'Copenhagen',
-          description:
-            'Built tailored integrations and solutions on top of the F2 platform for clients in the central administration domain, with a focus on robustness and production efficiency.',
-          current: false,
-        },
-        {
-          company: 'cBrain',
-          role: 'Student Software Developer',
-          date: 'Jun 2021 – Sep 2022',
-          location: 'Copenhagen',
-          description:
-            "Built a BDD testing framework for cBrain's low-code language, led the conversion of the internal DevOps workflow to Git, and built a resource-allocation platform on top of Azure DevOps.",
-          current: false,
-        },
+        { company: 'Dalux', role: 'Team Lead', date: '2025 –', description: 'Leading a development team while staying hands-on with scaled .NET systems.', current: true },
+        { company: 'Concensur', role: 'Independent developer', date: '2019 –', description: 'Automation, integrations and systems development for small and mid-sized companies.', current: true },
+        { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Development in a scaled, sharded architecture.', current: false },
+        { company: 'cBrain', role: 'Software Developer', date: '2021 – 2023', description: 'R&D on integrations and processes in the F2 platform: DSL, DevOps pipelines, REST API and a BDD test framework.', current: false },
       ],
     },
     about: {
       heading: 'About me',
       name: 'Jonathan Clausen',
-      role: 'Software Developer',
+      role: 'Computer scientist · Team Lead at Dalux · Concensur',
       text: [
-        "I hold a computer science degree from the University of Copenhagen, with a passion for software development and digital innovation. I currently work as a full-stack .NET developer at Dalux, building software within a scaled, sharded architecture. I previously worked as a software developer at cBrain.",
-        "Since 2019, I've also taken on freelance projects alongside my full-time role, contributing to a wide range of work — from scalable web applications to process automation.",
-        "With a solid technical background and experience from both large companies and smaller, flexible projects, I'm equipped to handle complex technical challenges as well as results-focused development work.",
+        "I hold a computer science degree from the University of Copenhagen and have built software professionally since 2019. In my day job I lead a development team at Dalux, working in a scaled architecture that has to hold up as data, users and agents grow.",
+        "I bring that experience to smaller companies through Concensur. I like work where you can point to the manual effort that disappears, and I'll tell you if an agent isn't the right answer.",
       ],
-      statYears: 'years experience',
-      statCompanies: 'companies',
-      statSince: 'freelance since',
+      facts: [
+        { label: 'Education', value: 'Computer science, UCPH' },
+        { label: 'Day job', value: 'Team Lead, Dalux' },
+        { label: 'Independent since', value: '2019' },
+      ],
     },
     contact: {
-      heading: 'Fancy a chat?',
-      subheading: 'Contact me at jc@concensur.dk',
-      orForm: 'Or via the form.',
+      eyebrow: 'Contact',
+      heading: 'What takes too much time in your business today?',
+      intro: "Write a few lines about the task. I'll come back with an honest take on whether an agent or an integration can solve it, and what it takes.",
+      points: ['The first call is free of obligation', 'I usually reply within one working day', "You talk to the person who builds it"],
+      orMail: 'Or write directly',
       email: 'Email',
       formName: 'Name',
       formEmail: 'Email address',
-      formMessage: 'Message',
-      formMessagePlaceholder: 'Tell me about your project...',
-      formSubmit: 'Send',
+      formMessage: 'What is it about?',
+      formMessagePlaceholder: 'E.g. we spend two hours a day typing orders from emails into our ERP.',
+      formSubmit: 'Send message',
       formSubmitting: 'Sending...',
       formSuccess: "Thanks for your message! I'll get back to you soon.",
       formError: 'Something went wrong. Please try again, or email jc@concensur.dk directly.',
     },
-    footer: {
-      terms: 'Business terms',
-      rights: 'All rights reserved',
-    },
+    footer: { terms: 'Business terms', rights: 'All rights reserved' },
   },
 };

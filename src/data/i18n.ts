@@ -67,7 +67,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     seo: {
       homeTitle: 'Concensur | Automatisering og integrationer med AI-agenter',
       homeDescription:
-        'Jonathan Clausen automatiserer manuelle opgaver i ordre-, økonomi- og kundeflows med AI-agenter og integrationer til e-conomic, Dinero, webshops og jeres egne systemer.',
+        'Jonathan Clausen automatiserer manuelle opgaver i ordre-, økonomi- og kundeflows med AI-agenter og integrationer til de systemer, I allerede bruger: økonomisystem, webshop, CRM, lager og egne løsninger.',
     },
     nav: { home: 'Forside', services: 'Ydelser', about: 'Om mig', cta: 'Book en snak' },
     hero: {
@@ -75,7 +75,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       title: 'Automatisér det manuelle arbejde, der stjæler jeres tid.',
       highlight: 'manuelle arbejde',
       description:
-        'Jeg bygger AI-agenter og integrationer, der klarer de gentagne opgaver i ordre-, økonomi- og kundeflows, koblet til de systemer, I allerede bruger, som e-conomic, Dinero og jeres webshop. Det svære sendes stadig videre til en medarbejder. Til daglig leder jeg et udviklerteam hos Dalux. Gennem Concensur bygger jeg løsninger for mindre og mellemstore virksomheder.',
+        'Jeg bygger AI-agenter og integrationer, der klarer de gentagne opgaver i ordre-, økonomi- og kundeflows, koblet til de systemer, I allerede bruger, uanset om det er økonomisystem, webshop, CRM eller jeres egne løsninger. Det svære sendes stadig videre til en medarbejder. Til daglig leder jeg et udviklerteam hos Dalux. Gennem Concensur bygger jeg løsninger for mindre og mellemstore virksomheder.',
       cta: 'Book en uforpligtende snak',
       ctaSecondary: 'Se hvad jeg kan hjælpe med',
       proofLabel: 'Har arbejdet med',
@@ -90,7 +90,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           audience: 'Ordrer & økonomi',
           title: 'Automatisering af ordrer og bogføring',
           description:
-            'En agent, der læser ordre-mails, fakturaer og bilag, slår kunder og varer op og opretter det i e-conomic eller Dinero. Det, der ikke passer i skabelonen, lander hos en medarbejder til godkendelse.',
+            'En agent, der læser ordre-mails, fakturaer og bilag, slår kunder og varer op og opretter det i jeres økonomi- eller ordresystem. Det, der ikke passer i skabelonen, lander hos en medarbejder til godkendelse.',
           outcomes: [
             'Færre timer med tastearbejde hver uge',
             'Færre fejl i ordrer og bogføring',
@@ -103,7 +103,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           description:
             'Webshop, økonomisystem, lager og CRM, der taler sammen, så data kun tastes ind ét sted. Bygget til at holde i drift, med overvågning og besked, hvis noget fejler.',
           outcomes: [
-            'e-conomic, Dinero, webshops og egne API\'er',
+            'Alle systemer med et API, også jeres egne',
             'Data, der passer på tværs af systemerne',
             'Rettigheder og logning i orden fra start',
           ],
@@ -120,7 +120,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           ],
         },
       ],
-      stackLabel: 'Systemer jeg arbejder med',
+      stackLabel: 'Kobler typisk til',
     },
     process: {
       eyebrow: 'Sådan arbejder jeg',
@@ -166,7 +166,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       formName: 'Navn',
       formEmail: 'E-mailadresse',
       formMessage: 'Hvad drejer det sig om?',
-      formMessagePlaceholder: 'Fx: Vi bruger to timer om dagen på at taste ordrer fra mails ind i e-conomic.',
+      formMessagePlaceholder: 'Fx: Vi bruger to timer om dagen på at taste ordrer fra mails ind i økonomisystemet.',
       formSubmit: 'Send besked',
       formSubmitting: 'Sender...',
       formSuccess: 'Tak for din besked! Jeg vender tilbage hurtigst muligt.',
@@ -208,7 +208,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           title: 'Integrations that remove double work',
           description:
             'Webshop, ERP, inventory and CRM that talk to each other, so data is entered in one place only. Built to hold up in production, with monitoring and alerts if something fails.',
-          outcomes: ['ERP, webshops and your own APIs', 'Data that matches across systems', 'Permissions and logging sorted from day one'],
+          outcomes: ['Any system with an API, including your own', 'Data that matches across systems', 'Permissions and logging sorted from day one'],
         },
         {
           audience: 'Knowledge & support',
@@ -218,7 +218,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           outcomes: ['Faster answers in customer service', 'Answers with sources, so they can be checked', 'You decide what it can access'],
         },
       ],
-      stackLabel: 'Systems I work with',
+      stackLabel: 'Typically connects to',
     },
     process: {
       eyebrow: 'How I work',

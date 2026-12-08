@@ -20,7 +20,9 @@ const icons = [
   'M9 7V4h6v3M7 7h10v6a5 5 0 0 1-10 0V7ZM12 18v3', // integrations: plug
   'M5 5h14v10H9l-4 4V5ZM9 9h6M9 12h4', // knowledge assistant: chat
 ];
-const stack = ['e-conomic', 'Dinero', en ? 'Webshops' : 'Webshops', 'REST API', 'MSSQL', 'C# / .NET', 'MCP', en ? 'Email & PDF' : 'Mail & PDF'];
+const stack = en
+  ? ['ERP & accounting', 'Webshops', 'CRM', 'Inventory', 'Databases', 'Your own APIs', 'Email & PDF']
+  : ['Økonomi & ERP', 'Webshops', 'CRM', 'Lager', 'Databaser', 'Egne API\'er', 'Mail & PDF'];
 const proof = [...EMPLOYERS, ...CLIENTS];
 // Highlight the business outcome in the headline.
 const highlight = tr.hero.highlight;

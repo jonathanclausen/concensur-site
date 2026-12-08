@@ -28,18 +28,68 @@ const proof = [...EMPLOYERS, ...CLIENTS];
 const highlight = tr.hero.highlight;
 const [titleBefore, titleAfter] = tr.hero.title.includes(highlight) ? tr.hero.title.split(highlight) : [tr.hero.title, undefined];
 
-// Example agent session shown in the hero. Each line is a list of [class, text] spans.
-const session: [string, string][][] = [
-  [['text-accent', '› '], ['', en ? 'New email: order from customer 1043' : 'Ny mail: ordre fra kunde 1043']],
-  [['text-info', '● '], ['', en ? 'Read attachment ' : 'Læs bilag '], ['text-muted', 'ordre_4471.pdf']],
-  [['text-info', '● '], ['', en ? 'Look up customer ' : 'Slå kunde op '], ['text-muted', 'ERP · 1043']],
-  [['text-info', '● '], ['', en ? 'Check stock ' : 'Tjek lager '], ['text-ok', en ? '12 of 12 lines in stock' : '12 af 12 linjer på lager']],
-  [['text-info', '● '], ['', en ? 'Create order ' : 'Opret ordre '], ['text-muted', 'ERP #4471 · 18.450 kr.']],
-  [['', '  '], ['text-ok', en ? '✓ order confirmation sent' : '✓ ordrebekræftelse sendt']],
-  [['text-accent', '● '], ['', en ? 'New delivery address ' : 'Ny leveringsadresse '], ['text-muted', en ? '→ sent to sales for approval' : '→ sendt til salg til godkendelse']],
-  [['', '  '], ['text-ok', en ? '✓ done in 41 s · 0 keystrokes' : '✓ færdig på 41 sek. · 0 tastetryk']],
-];
----
+// Example agent runs shown in the hero, one per service. Each line is a list of [class, text] spans.
+type Line = [string, string][];
+const step = (label: string, detail: string, cls = 'text-muted'): Line => [['text-info', '● '], ['', label + ' '], [cls, detail]];
+const flag = (label: string, detail: string): Line => [['text-accent', '● '], ['', label + ' '], ['text-muted', detail]];
+const done = (text: string): Line => [['', '  '], ['text-ok', '✓ ' + text]];
+const ask = (text: string): Line => [['text-accent', '› '], ['', text]];
+const runs: { tab: string; lines: Line[] }[] = en
+  ? [
+      { tab: 'Integration', lines: [
+        ask('Sync: webshop → ERP (nightly run)'),
+        step('Fetch changes', '1,284 orders'),
+        step('Validate', '1,279 ok · 5 deviations'),
+        flag('Retry', 'ERP returned 503 → ok after 2 attempts'),
+        step('Write', '1,279 orders · idempotent'),
+        flag('Deviations', '5 → to finance with explanation'),
+        done('sync complete · 0 duplicates'),
+      ] },
+      { tab: 'Process', lines: [
+        ask('New supplier invoice  invoice_99231.pdf'),
+        step('Match purchase order', 'PO-4410 · 3 of 3 lines'),
+        step('Check goods receipt', 'inventory · received 04.12'),
+        flag('Price deviation', '+2.4% on line 2 → above threshold'),
+        step('Send for approval', 'purchasing'),
+        done('41 other invoices booked automatically'),
+      ] },
+      { tab: 'Knowledge', lines: [
+        ask('Question: "What is our return policy for B2B?"'),
+        step('Check access', 'role: customer service'),
+        step('Search', 'knowledge base · 3,410 documents'),
+        step('Rank', '4 sources'),
+        done('answer with source'),
+        [['', '    '], ['text-muted', 'B2B terms of sale, section 7.2']],
+      ] },
+    ]
+  : [
+      { tab: 'Integration', lines: [
+        ask('Synk: webshop → ERP (natlig kørsel)'),
+        step('Hent ændringer', '1.284 ordrer'),
+        step('Valider', '1.279 ok · 5 afvigelser'),
+        flag('Retry', 'ERP svarede 503 → ok efter 2 forsøg'),
+        step('Skriv', '1.279 ordrer · idempotent'),
+        flag('Afvigelser', '5 → til økonomi med forklaring'),
+        done('synk færdig · 0 dubletter'),
+      ] },
+      { tab: 'Proces', lines: [
+        ask('Ny leverandørfaktura  faktura_99231.pdf'),
+        step('Match indkøbsordre', 'PO-4410 · 3 af 3 linjer'),
+        step('Tjek varemodtagelse', 'lager · modtaget 04.12'),
+        flag('Prisafvigelse', '+2,4 % på linje 2 → over grænse'),
+        step('Til godkendelse', 'indkøb'),
+        done('41 øvrige fakturaer bogført automatisk'),
+      ] },
+      { tab: 'Viden', lines: [
+        ask('Spørgsmål: "Hvad er vores returpolitik for B2B?"'),
+        step('Tjek adgang', 'rolle: kundeservice'),
+        step('Søg', 'vidensbase · 3.410 dokumenter'),
+        step('Rangér', '4 kilder'),
+        done('svar med kilde'),
+        [['', '    '], ['text-muted', 'Salgsbetingelser B2B, afsnit 7.2']],
+      ] },
+    ];
+------
 
 <!-- Hero -->
 <section class="relative overflow-hidden border-b border-line" aria-labelledby="hero-title">
@@ -64,13 +114,23 @@ const session: [string, string][][] = [
     </div>
 
     <figure class="relative min-w-0 overflow-hidden rounded-xl border border-line bg-panel shadow-[0_30px_80px_-20px_rgba(240,177,62,0.18)] ring-1 ring-accent/10">
-      <figcaption class="flex items-center gap-[7px] border-b border-line bg-panel2 px-3.5 py-2.5 font-mono text-xs text-muted">
+      <figcaption class="flex items-center gap-[7px] border-b border-line bg-panel2 px-3.5 py-2 font-mono text-xs text-muted">
         <i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i><i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i><i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i>
-        <span class="ml-2">{en ? 'Example: an order agent at work' : 'Eksempel: en ordre-agent i arbejde'}</span>
+        <span class="ml-2 hidden sm:inline">{en ? 'Example runs' : 'Eksempler'}</span>
+        <span class="ml-auto flex gap-1" role="tablist" aria-label={en ? 'Examples' : 'Eksempler'}>
+          {runs.map((r, i) => (
+            <button type="button" role="tab" data-run-tab={i} aria-selected={i === 0 ? 'true' : 'false'}
+              class="rounded-md border border-transparent px-2 py-0.5 transition-colors hover:text-fg aria-selected:border-line aria-selected:bg-panel aria-selected:text-fg">{r.tab}</button>
+          ))}
+        </span>
       </figcaption>
-      <pre class="overflow-x-auto whitespace-pre-wrap p-[18px] font-mono text-[13px] leading-[1.75] text-fg">{session.map((line, i) => (
-        <span class="term-line block" style={`--i:${i}`}>{line.map(([cls, text]) => <span class={cls}>{text}</span>)}</span>
-      ))}<span class="term-line block" style={`--i:${session.length}`}><span class="text-accent">› </span><span class="term-cursor inline-block h-[15px] w-2 bg-accent align-[-2px]" aria-hidden="true"></span></span></pre>
+      <div class="grid" data-runs>
+        {runs.map((run, r) => (
+          <pre data-run={r} aria-hidden={r !== 0 ? 'true' : undefined} role="tabpanel" class:list={['col-start-1 row-start-1 overflow-x-auto whitespace-pre-wrap p-[18px] font-mono text-[13px] leading-[1.75] text-fg', r !== 0 && 'invisible']}>{run.lines.map((line, i) => (
+            <span class="term-line block" style={`--i:${i}`}>{line.map(([cls, text]) => <span class={cls}>{text}</span>)}</span>
+          ))}<span class="term-line block" style={`--i:${run.lines.length}`}><span class="text-accent">› </span><span class="term-cursor inline-block h-[15px] w-2 bg-accent align-[-2px]" aria-hidden="true"></span></span></pre>
+        ))}
+      </div>
     </figure>
   </div>
   <div id="worked-with" class="scroll-mt-20 border-t border-line/70 bg-panel/30">
@@ -191,3 +251,24 @@ const session: [string, string][][] = [
     <ContactForm lang={lang} />
   </div>
 </section>
+
+<script>
+  // Hero terminal: cycle through the example runs; a click on a tab picks one and stops the cycling.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-run-tab]')];
+  const runs = [...document.querySelectorAll<HTMLElement>('[data-run]')];
+  let current = 0;
+  const show = (n: number) => {
+    current = n;
+    runs.forEach((el, i) => {
+      const on = i === n;
+      el.classList.toggle('invisible', !on);
+      if (on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+      // Restart the line-by-line animation of the run being shown.
+      if (on) { el.style.display = 'none'; void el.offsetWidth; el.style.display = ''; }
+    });
+    tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === n)));
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const timer = reduced ? 0 : window.setInterval(() => show((current + 1) % runs.length), 7000);
+  tabs.forEach((t, i) => t.addEventListener('click', () => { window.clearInterval(timer); show(i); }));
+</script>

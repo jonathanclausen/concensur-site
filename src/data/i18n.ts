@@ -65,66 +65,66 @@ export interface Translations {
 export const TRANSLATIONS: Record<Lang, Translations> = {
   da: {
     seo: {
-      homeTitle: 'Concensur | AI-agenter, automatisering og integrationer',
+      homeTitle: 'Concensur | Automatisering og integrationer med AI-agenter',
       homeDescription:
-        'Jonathan Clausen hjælper virksomheder og udviklingsteams med at sætte AI-agenter i drift: automatisering af manuelle processer, integrationer til e-conomic og jeres egne systemer, og kodeagenter, der leverer kode, der holder.',
+        'Jonathan Clausen automatiserer manuelle opgaver i ordre-, økonomi- og kundeflows med AI-agenter og integrationer til e-conomic, Dinero, webshops og jeres egne systemer.',
     },
     nav: { home: 'Forside', services: 'Ydelser', about: 'Om mig', cta: 'Book en snak' },
     hero: {
-      eyebrow: 'AI-agenter · automatisering · integrationer',
-      title: 'AI-agenter, der laver rigtigt arbejde. Ikke demoer.',
-      highlight: 'rigtigt arbejde',
+      eyebrow: 'Automatisering · integrationer · AI-agenter',
+      title: 'Automatisér det manuelle arbejde, der stjæler jeres tid.',
+      highlight: 'manuelle arbejde',
       description:
-        'Jeg hjælper virksomheder og udviklingsteams med at sætte AI-agenter i drift: koblet til jeres systemer, testet mod rigtige data og med et menneske i loopet, hvor det betyder noget. Til daglig leder jeg et udviklerteam hos Dalux. Gennem Concensur bygger jeg de samme løsninger for andre.',
+        'Jeg bygger AI-agenter og integrationer, der klarer de gentagne opgaver i ordre-, økonomi- og kundeflows, koblet til de systemer, I allerede bruger, som e-conomic, Dinero og jeres webshop. Det svære sendes stadig videre til en medarbejder. Til daglig leder jeg et udviklerteam hos Dalux. Gennem Concensur bygger jeg løsninger for mindre og mellemstore virksomheder.',
       cta: 'Book en uforpligtende snak',
       ctaSecondary: 'Se hvad jeg kan hjælpe med',
       proofLabel: 'Har arbejdet med',
     },
     services: {
       eyebrow: 'Ydelser',
-      heading: 'Tre måder, jeg kan hjælpe på',
+      heading: 'Hvor jeg typisk sparer jer tid',
       intro:
-        'Fælles for dem alle: vi starter med én konkret opgave, måler om den bliver løst, og bygger videre derfra.',
+        'Vi starter altid med én konkret opgave, måler om den bliver løst, og bygger videre derfra.',
       offers: [
         {
-          audience: 'For virksomheder',
-          title: 'Automatisering med AI-agenter',
+          audience: 'Ordrer & økonomi',
+          title: 'Automatisering af ordrer og bogføring',
           description:
-            'Agenter, der overtager det gentagne arbejde i ordre-, økonomi- og kundeflows. De læser data, slår op i jeres systemer, træffer beslutninger inden for faste rammer og sender det svære videre til en medarbejder.',
+            'En agent, der læser ordre-mails, fakturaer og bilag, slår kunder og varer op og opretter det i e-conomic eller Dinero. Det, der ikke passer i skabelonen, lander hos en medarbejder til godkendelse.',
           outcomes: [
-            'Færre manuelle tastetrin i bogføring, ordrer og support',
-            'Svar ud fra jeres egne dokumenter, med kilde på',
-            'Logning af alt, agenten gør',
+            'Færre timer med tastearbejde hver uge',
+            'Færre fejl i ordrer og bogføring',
+            'Fuld log over alt, agenten har gjort',
           ],
         },
         {
-          audience: 'For udviklingsteams',
-          title: 'Kodeagenter, der leverer',
+          audience: 'Systemer',
+          title: 'Integrationer, der fjerner dobbeltarbejde',
           description:
-            'Jeg sætter kodeagenter op, så de kender jeres kodebase og konventioner, og bygger review- og testprocessen omkring dem. Målet er pull requests, teamet tør merge, ikke flere demoer.',
-          outcomes: [
-            'AGENTS.md og instruktionsfiler til jeres kodebase',
-            'MCP-adgang til jeres interne værktøjer',
-            'Evals, tests og review, der fanger fejl tidligt',
-          ],
-        },
-        {
-          audience: 'For begge',
-          title: 'Integrationer og systemudvikling',
-          description:
-            'Fundamentet under agenterne: integrationer mellem ERP, webshop og interne systemer, og .NET-udvikling, der holder i drift. Erfaring fra skalerede, shardede arkitekturer hos Dalux.',
+            'Webshop, økonomisystem, lager og CRM, der taler sammen, så data kun tastes ind ét sted. Bygget til at holde i drift, med overvågning og besked, hvis noget fejler.',
           outcomes: [
             'e-conomic, Dinero, webshops og egne API\'er',
-            'C#, ASP.NET, MSSQL, Angular og React',
-            'Rettigheder, logning og drift i orden fra start',
+            'Data, der passer på tværs af systemerne',
+            'Rettigheder og logning i orden fra start',
+          ],
+        },
+        {
+          audience: 'Viden & support',
+          title: 'En assistent, der kender jeres forretning',
+          description:
+            'En AI-assistent, der svarer kunder eller kolleger ud fra jeres egne manualer, produktdata og tidligere sager, og som altid viser, hvor svaret kommer fra.',
+          outcomes: [
+            'Hurtigere svar i kundeservice',
+            'Svar med kilde, så de kan tjekkes',
+            'I bestemmer, hvad den har adgang til',
           ],
         },
       ],
-      stackLabel: 'Værktøjskassen',
+      stackLabel: 'Systemer jeg arbejder med',
     },
     process: {
       eyebrow: 'Sådan arbejder jeg',
-      heading: 'Fra idé til noget, teamet stoler på',
+      heading: 'Fra første snak til en løsning, I stoler på',
       steps: [
         ['Afklaring', 'Vi finder den opgave, hvor en agent eller integration sparer mest tid, og aftaler, hvordan vi måler, om den virker.'],
         ['Prototype', 'En fungerende løsning på rigtige data inden for få dage. I ser, hvad den kan, og hvad den ikke kan.'],
@@ -138,7 +138,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         { company: 'Dalux', role: 'Team Lead', date: '2025 –', description: 'Leder et udviklerteam og er fortsat med i det tekniske arbejde på skalerede .NET-systemer.', current: true },
         { company: 'Concensur', role: 'Selvstændig udvikler', date: '2019 –', description: 'Automatisering, integrationer og systemudvikling for mindre og mellemstore virksomheder.', current: true },
-        { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Udvikling i en skaleret, shardet arkitektur.', current: false },
+        { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Udvikling i en skaleret, distribueret arkitektur.', current: false },
         { company: 'cBrain', role: 'Software Developer', date: '2021 – 2023', description: 'R&D på integrationer og processer i F2-platformen: DSL, DevOps-pipelines, REST API og et BDD-testframework.', current: false },
       ],
     },
@@ -176,53 +176,53 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
   },
   en: {
     seo: {
-      homeTitle: 'Concensur | AI agents, automation and integrations',
+      homeTitle: 'Concensur | Automation and integrations with AI agents',
       homeDescription:
-        'Jonathan Clausen helps companies and development teams put AI agents into production: automating manual processes, integrating with your ERP and in-house systems, and coding agents that ship code you can trust.',
+        'Jonathan Clausen automates manual work in order, finance and customer flows with AI agents and integrations to your ERP, webshop and in-house systems.',
     },
     nav: { home: 'Home', services: 'Services', about: 'About', cta: 'Book a call' },
     hero: {
-      eyebrow: 'AI agents · automation · integrations',
-      title: 'AI agents that do real work. Not demos.',
-      highlight: 'real work',
+      eyebrow: 'Automation · integrations · AI agents',
+      title: 'Automate the manual work that eats your time.',
+      highlight: 'manual work',
       description:
-        'I help companies and development teams put AI agents into production: connected to your systems, tested on real data, with a person in the loop where it matters. In my day job I lead a development team at Dalux. Through Concensur I build the same kind of solutions for others.',
+        'I build AI agents and integrations that handle the repetitive work in order, finance and customer flows, connected to the systems you already use, such as your ERP and webshop. The hard cases still go to a person. In my day job I lead a development team at Dalux. Through Concensur I build solutions for small and mid-sized companies.',
       cta: 'Book a no-obligation call',
       ctaSecondary: 'See how I can help',
       proofLabel: 'Worked with',
     },
     services: {
       eyebrow: 'Services',
-      heading: 'Three ways I can help',
-      intro: 'Common to all of them: we start with one concrete task, measure whether it gets solved, and build from there.',
+      heading: 'Where I typically save you time',
+      intro: 'We always start with one concrete task, measure whether it gets solved, and build from there.',
       offers: [
         {
-          audience: 'For companies',
-          title: 'Automation with AI agents',
+          audience: 'Orders & finance',
+          title: 'Automated orders and bookkeeping',
           description:
-            'Agents that take over the repetitive work in order, finance and customer flows. They read data, look things up in your systems, make decisions within fixed boundaries and hand the hard cases to a person.',
-          outcomes: ['Fewer manual steps in bookkeeping, orders and support', 'Answers from your own documents, with sources', 'Everything the agent does is logged'],
+            'An agent that reads order emails, invoices and receipts, looks up customers and products and enters them in your ERP. Anything that does not fit the template goes to a person for approval.',
+          outcomes: ['Fewer hours of data entry every week', 'Fewer errors in orders and bookkeeping', 'A full log of everything the agent did'],
         },
         {
-          audience: 'For development teams',
-          title: 'Coding agents that ship',
+          audience: 'Systems',
+          title: 'Integrations that remove double work',
           description:
-            'I set up coding agents so they know your codebase and conventions, and build the review and test process around them. The goal is pull requests your team is happy to merge, not more demos.',
-          outcomes: ['AGENTS.md and instruction files for your codebase', 'MCP access to your internal tools', 'Evals, tests and review that catch mistakes early'],
+            'Webshop, ERP, inventory and CRM that talk to each other, so data is entered in one place only. Built to hold up in production, with monitoring and alerts if something fails.',
+          outcomes: ['ERP, webshops and your own APIs', 'Data that matches across systems', 'Permissions and logging sorted from day one'],
         },
         {
-          audience: 'For both',
-          title: 'Integrations and systems development',
+          audience: 'Knowledge & support',
+          title: 'An assistant that knows your business',
           description:
-            'The foundation under the agents: integrations between ERP, webshop and in-house systems, and .NET development that holds up in production. Experience from scaled, sharded architectures at Dalux.',
-          outcomes: ['ERP, webshops and your own APIs', 'C#, ASP.NET, MSSQL, Angular and React', 'Permissions, logging and operations sorted from day one'],
+            'An AI assistant that answers customers or colleagues from your own manuals, product data and past cases, and always shows where the answer came from.',
+          outcomes: ['Faster answers in customer service', 'Answers with sources, so they can be checked', 'You decide what it can access'],
         },
       ],
-      stackLabel: 'Toolbox',
+      stackLabel: 'Systems I work with',
     },
     process: {
       eyebrow: 'How I work',
-      heading: 'From idea to something your team trusts',
+      heading: 'From first call to a solution you trust',
       steps: [
         ['Map', 'We find the task where an agent or integration saves the most time, and agree how we will measure that it works.'],
         ['Prototype', 'A working solution on real data within days. You see what it can do, and what it cannot.'],
@@ -236,7 +236,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         { company: 'Dalux', role: 'Team Lead', date: '2025 –', description: 'Leading a development team while staying hands-on with scaled .NET systems.', current: true },
         { company: 'Concensur', role: 'Independent developer', date: '2019 –', description: 'Automation, integrations and systems development for small and mid-sized companies.', current: true },
-        { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Development in a scaled, sharded architecture.', current: false },
+        { company: 'Dalux', role: 'Software Developer', date: '2024 – 2025', description: 'Development in a scaled, distributed architecture.', current: false },
         { company: 'cBrain', role: 'Software Developer', date: '2021 – 2023', description: 'R&D on integrations and processes in the F2 platform: DSL, DevOps pipelines, REST API and a BDD test framework.', current: false },
       ],
     },

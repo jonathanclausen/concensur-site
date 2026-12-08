@@ -16,11 +16,11 @@ const en = lang === 'en';
 
 // Icons for the three offers, in the order of tr.services.offers.
 const icons = [
-  'M4 7h16M4 12h10M4 17h7M17 14l3 3-3 3', // automation: flow
-  'M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12', // coding agents: code
+  'M4 7h16M4 12h10M4 17h7M17 14l3 3-3 3', // orders & finance: flow
   'M9 7V4h6v3M7 7h10v6a5 5 0 0 1-10 0V7ZM12 18v3', // integrations: plug
+  'M5 5h14v10H9l-4 4V5ZM9 9h6M9 12h4', // knowledge assistant: chat
 ];
-const stack = ['MCP', 'RAG', 'evals', 'AGENTS.md', 'C# / .NET', 'ASP.NET', 'MSSQL', 'Angular', 'React', 'e-conomic', 'Dinero', 'REST'];
+const stack = ['e-conomic', 'Dinero', en ? 'Webshops' : 'Webshops', 'REST API', 'MSSQL', 'C# / .NET', 'MCP', en ? 'Email & PDF' : 'Mail & PDF'];
 const proof = [...EMPLOYERS, ...CLIENTS];
 // Highlight the business outcome in the headline.
 const highlight = tr.hero.highlight;
@@ -28,14 +28,14 @@ const [titleBefore, titleAfter] = tr.hero.title.includes(highlight) ? tr.hero.ti
 
 // Example agent session shown in the hero. Each line is a list of [class, text] spans.
 const session: [string, string][][] = [
-  [['text-accent', '› '], ['', en ? 'Add VIES validation of EU VAT numbers to sign-up' : 'Tilføj VIES-validering af EU-momsnumre i sign-up']],
-  [['text-info', '● '], ['', 'Read '], ['text-muted', 'src/Signup/SignupController.cs']],
-  [['text-info', '● '], ['', 'mcp: erp.lookupCustomer '], ['text-muted', '(DK40069674)']],
-  [['text-info', '● '], ['', 'Edit '], ['text-muted', 'src/Signup/VatValidator.cs '], ['text-ok', '+48 '], ['text-muted', '−3']],
-  [['text-info', '● '], ['', 'Bash '], ['text-muted', 'dotnet test']],
-  [['', '  '], ['text-ok', '✓ 214 passed'], ['text-muted', ' · 0 failed · 11.4s']],
-  [['text-info', '● '], ['', 'Review '], ['text-muted', en ? 'against AGENTS.md conventions' : 'mod AGENTS.md-konventioner']],
-  [['', '  '], ['text-ok', en ? '✓ ready for pull request' : '✓ klar til pull request']],
+  [['text-accent', '› '], ['', en ? 'New email: order from customer 1043' : 'Ny mail: ordre fra kunde 1043']],
+  [['text-info', '● '], ['', en ? 'Read attachment ' : 'Læs bilag '], ['text-muted', 'ordre_4471.pdf']],
+  [['text-info', '● '], ['', en ? 'Look up customer ' : 'Slå kunde op '], ['text-muted', 'e-conomic · 1043']],
+  [['text-info', '● '], ['', en ? 'Check stock ' : 'Tjek lager '], ['text-ok', en ? '12 of 12 lines in stock' : '12 af 12 linjer på lager']],
+  [['text-info', '● '], ['', en ? 'Create order ' : 'Opret ordre '], ['text-muted', 'e-conomic #4471 · 18.450 kr.']],
+  [['', '  '], ['text-ok', en ? '✓ order confirmation sent' : '✓ ordrebekræftelse sendt']],
+  [['text-accent', '● '], ['', en ? 'New delivery address ' : 'Ny leveringsadresse '], ['text-muted', en ? '→ sent to sales for approval' : '→ sendt til salg til godkendelse']],
+  [['', '  '], ['text-ok', en ? '✓ done in 41 s · 0 keystrokes' : '✓ færdig på 41 sek. · 0 tastetryk']],
 ];
 ---
 
@@ -64,7 +64,7 @@ const session: [string, string][][] = [
     <figure class="relative min-w-0 overflow-hidden rounded-xl border border-line bg-panel shadow-[0_30px_80px_-20px_rgba(240,177,62,0.18)] ring-1 ring-accent/10">
       <figcaption class="flex items-center gap-[7px] border-b border-line bg-panel2 px-3.5 py-2.5 font-mono text-xs text-muted">
         <i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i><i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i><i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i>
-        <span class="ml-2">{en ? 'How I work with an AI agent' : 'Sådan arbejder jeg med en AI-agent'}</span>
+        <span class="ml-2">{en ? 'Example: an order agent at work' : 'Eksempel: en ordre-agent i arbejde'}</span>
       </figcaption>
       <pre class="overflow-x-auto whitespace-pre-wrap p-[18px] font-mono text-[13px] leading-[1.75] text-fg">{session.map((line, i) => (
         <span class="term-line block" style={`--i:${i}`}>{line.map(([cls, text]) => <span class={cls}>{text}</span>)}</span>

@@ -36,6 +36,15 @@ const done = (text: string): Line => [['', '  '], ['text-ok', '✓ ' + text]];
 const ask = (text: string): Line => [['text-accent', '› '], ['', text]];
 const runs: { tab: string; lines: Line[] }[] = en
   ? [
+      { tab: 'Service', lines: [
+        ask('New case: complaint from customer 2210'),
+        step('Fetch order', 'ERP · 88134'),
+        step('Check warranty', 'service register · 2 years left'),
+        step('Search manuals', '3 relevant sections'),
+        step('Create return', 'inventory · RMA-5521'),
+        flag('Draft reply', '→ for approval in customer service'),
+        done('case ready in 52 s'),
+      ] },
       { tab: 'Integration', lines: [
         ask('Sync: webshop → ERP (nightly run)'),
         step('Fetch changes', '1,284 orders'),
@@ -63,6 +72,15 @@ const runs: { tab: string; lines: Line[] }[] = en
       ] },
     ]
   : [
+      { tab: 'Service', lines: [
+        ask('Ny sag: reklamation fra kunde 2210'),
+        step('Hent ordre', 'ERP · 88134'),
+        step('Tjek garanti', 'serviceregister · 2 år tilbage'),
+        step('Søg i manualer', '3 relevante afsnit'),
+        step('Opret returnering', 'lager · RMA-5521'),
+        flag('Svarudkast', '→ til godkendelse i kundeservice'),
+        done('sag klar på 52 sek.'),
+      ] },
       { tab: 'Integration', lines: [
         ask('Synk: webshop → ERP (natlig kørsel)'),
         step('Hent ændringer', '1.284 ordrer'),
@@ -115,7 +133,7 @@ const runs: { tab: string; lines: Line[] }[] = en
 
     <figure class="relative min-w-0 overflow-hidden rounded-xl border border-line bg-panel shadow-[0_30px_80px_-20px_rgba(240,177,62,0.18)] ring-1 ring-accent/10">
       <figcaption class="flex items-center gap-[7px] border-b border-line bg-panel2 px-3.5 py-2 font-mono text-xs text-muted">
-        <i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i><i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i><i class="size-2.5 rounded-full bg-line" aria-hidden="true"></i>
+        <i class="hidden size-2.5 rounded-full bg-line sm:block" aria-hidden="true"></i><i class="hidden size-2.5 rounded-full bg-line sm:block" aria-hidden="true"></i><i class="hidden size-2.5 rounded-full bg-line sm:block" aria-hidden="true"></i>
         <span class="ml-2 hidden sm:inline">{en ? 'Example runs' : 'Eksempler'}</span>
         <span class="ml-auto flex gap-1" role="tablist" aria-label={en ? 'Examples' : 'Eksempler'}>
           {runs.map((r, i) => (

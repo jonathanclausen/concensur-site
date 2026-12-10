@@ -193,6 +193,12 @@ const runs: { tab: string; lines: Line[] }[] = en
         {stack.map((s) => <li class="rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-xs text-muted">{s}</li>)}
       </ul>
     </div>
+    {!en && (
+      <a href="/ai-kode-i-produktion/" class="group mt-8 flex flex-col gap-1 rounded-xl border border-line bg-panel px-5 py-4 transition-colors hover:border-accent/60 sm:flex-row sm:items-center sm:justify-between">
+        <span class="text-fg"><span class="font-semibold">Bygger I selv med kodeagenter?</span> <span class="text-muted">Jeg reviewer, tester og står for release, så intet går i produktion uden en senior har godkendt det.</span></span>
+        <span class="shrink-0 font-mono text-sm text-accent">Læs mere <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span></span>
+      </a>
+    )}
   </div>
 </section>
 

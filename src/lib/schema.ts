@@ -49,3 +49,23 @@ export const breadcrumbs = (items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: abs(item.path) })),
 });
+
+export const service = (s: { name: string; description: string; path: string; serviceType: string; audience: string }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${abs(s.path)}#service`,
+  name: s.name,
+  description: s.description,
+  url: abs(s.path),
+  serviceType: s.serviceType,
+  provider: { '@id': businessId },
+  areaServed: { '@type': 'Country', name: 'Danmark' },
+  audience: { '@type': 'BusinessAudience', name: s.audience },
+  inLanguage: 'da-DK',
+});
+
+export const faqPage = (items: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+});

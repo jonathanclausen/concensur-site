@@ -10,7 +10,7 @@ const input =
   'w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-[15px] text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none';
 const title = 'Sikkerhedsopdateringer og sårbarhedshåndtering | Concensur';
 const description =
-  'AI finder nye sårbarheder næsten time for time. Jeg overvåger jeres systemer og afhængigheder, prioriterer det, der rammer jer, og patcher, tester og udruller, før angriberne når frem.';
+  'AI finder nye sårbarheder næsten time for time. Vi overvåger jeres systemer og afhængigheder, prioriterer det, der rammer jer, og patcher, tester og udruller, før angriberne når frem.';
 
 // Example morning shown in the hero. Each line is a list of [class, text] spans.
 type Line = [string, string][];
@@ -52,11 +52,11 @@ const risks = [
 ];
 
 const steps: [string, string][] = [
-  ['Kortlægning', 'Jeg laver en komplet oversigt over jeres systemer, servere, frameworks og afhængigheder med præcise versioner. Den bliver grundlaget for alt det andet.'],
+  ['Kortlægning', 'Vi laver en komplet oversigt over jeres systemer, servere, frameworks og afhængigheder med præcise versioner. Den bliver grundlaget for alt det andet.'],
   ['Overvågning', 'Nye sårbarheder bliver matchet mod netop jeres versioner hver dag. I hører kun om det, der faktisk rammer jer.'],
   ['Prioritering', 'Udnyttes fejlen allerede? Kan den nås udefra? Rører den kundedata? Det afgør, om den lukkes i dag eller i næste planlagte opdatering.'],
-  ['Patch og test', 'Jeg opdaterer, retter brud i koden og tester på staging, så en sikkerhedsopdatering aldrig tager webshoppen eller integrationen ned.'],
-  ['Udrulning og dokumentation', 'Jeg udruller, overvåger og noterer, hvad der er lukket og hvornår. I får en kort månedlig status i almindeligt sprog.'],
+  ['Patch og test', 'Vi opdaterer, retter brud i koden og tester på staging, så en sikkerhedsopdatering aldrig tager webshoppen eller integrationen ned.'],
+  ['Udrulning og dokumentation', 'Vi udruller, overvåger og noterer, hvad der er lukket og hvornår. I får en kort månedlig status i almindeligt sprog.'],
 ];
 
 const checks = [
@@ -73,14 +73,14 @@ const checks = [
 const rules: [string, string][] = [
   ['Kritisk går forrest', 'Aktivt udnyttede sårbarheder bliver vurderet samme hverdag, som de bliver kendt.'],
   ['Altid testet først', 'Hver opdatering kører på staging, før den rammer jeres kunder.'],
-  ['Én fast person', 'Jeg kender jeres systemer, så I ikke skal forklare det hele forfra, når det haster.'],
+  ['Faste folk', 'Vi kender jeres systemer, så I ikke skal forklare det hele forfra, når det haster.'],
   ['Dokumenteret', 'En løbende log over sårbarheder og rettelser, som I kan vise til kunder, revisor eller i forbindelse med NIS2.'],
   ['Almindeligt sprog', 'Månedlig status uden fagsprog: hvad er lukket, hvad er planlagt, og hvor står I.'],
-  ['Jeres nuværende setup', 'Jeg arbejder i de systemer og den hosting, I allerede har.'],
+  ['Jeres nuværende setup', 'Vi arbejder i de systemer og den hosting, I allerede har.'],
 ];
 
 const offers = [
-  { name: 'Sikkerhedsgennemgang', text: 'Et engangsforløb, hvor jeg kortlægger jeres systemer, finder de mest presserende huller og lukker dem. I får en klar prioriteret liste over resten.' },
+  { name: 'Sikkerhedsgennemgang', text: 'Et engangsforløb, hvor vi kortlægger jeres systemer, finder de mest presserende huller og lukker dem. I får en klar prioriteret liste over resten.' },
   { name: 'Løbende overvågning og patching', text: 'Fast månedlig aftale: daglig overvågning, prioritering, opdateringer, test og udrulning samt månedlig status. Den sikreste måde at holde trit med tempoet.' },
   { name: 'Akut hjælp', text: 'Er der en kritisk sårbarhed i jeres system lige nu, eller er I blevet ramt? Så starter vi dér og lukker hullet først.' },
 ];
@@ -103,7 +103,7 @@ const faq = [
   },
   {
     q: 'Kan I også holde systemer opdateret, som andre har bygget?',
-    a: 'Ja. De fleste af de systemer, jeg overtager, er bygget af et bureau, en freelancer eller et tidligere internt team. Jeg starter med en kortlægning, så jeg kender systemet, før jeg ændrer noget.',
+    a: 'Ja. De fleste af de systemer, vi overtager, er bygget af et bureau, en freelancer eller et tidligere internt team. Vi starter med en kortlægning, så vi kender systemet, før vi ændrer noget.',
   },
   {
     q: 'Hjælper det os med NIS2?',
@@ -141,10 +141,10 @@ const jsonLd = [
           <a href="/" class="hover:text-fg">Forside</a> <span aria-hidden="true">/</span> <span class="text-fg">Sikkerhed</span>
         </nav>
         <h1 id="hero-title" class="mt-6 text-balance text-[2.5rem] font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">
-          AI finder nye sårbarheder hver time. Jeg sørger for, at jeres bliver lukket <span class="whitespace-nowrap text-accent">først.</span>
+          AI finder nye sårbarheder hver time. Vi sørger for, at jeres bliver lukket <span class="whitespace-nowrap text-accent">først.</span>
         </h1>
         <p class="mt-6 max-w-[58ch] leading-relaxed text-muted">
-          Der kommer over hundrede nye CVE’er om dagen, og angriberne bruger AI til at udnytte dem hurtigere end nogensinde. Jeg overvåger jeres systemer, finder det, der rammer jer, og patcher, tester og udruller, før det bliver et problem.
+          Der kommer over hundrede nye CVE’er om dagen, og angriberne bruger AI til at udnytte dem hurtigere end nogensinde. Vi overvåger jeres systemer, finder det, der rammer jer, og patcher, tester og udruller, før det bliver et problem.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#kontakt" class="rounded-lg bg-accent px-5 py-3 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90">Få tjekket jeres systemer</a>
@@ -223,12 +223,12 @@ const jsonLd = [
   <section class="border-b border-line" aria-labelledby="check-title">
     <div class="mx-auto grid max-w-6xl gap-14 px-4 py-24 sm:px-6 lg:grid-cols-2">
       <div>
-        <SectionHeading id="check-title" eyebrow="Dækning" title="Hvad jeg holder øje med" />
+        <SectionHeading id="check-title" eyebrow="Dækning" title="Hvad vi holder øje med" />
         <ul class="space-y-3 text-[15.5px] text-fg">
           {checks.map((c) => <li class="flex gap-2.5"><span class="mt-[2px] text-ok" aria-hidden="true">✓</span><span>{c}</span></li>)}
         </ul>
         <p class="mt-6 max-w-[52ch] text-[14.5px] leading-relaxed text-muted">
-          Erfaringen kommer fra mit daglige arbejde som Team Lead hos Dalux, hvor jeg udruller og holder distribuerede .NET-systemer kørende i stor skala, og fra mange års integrationer og webplatforme for mindre virksomheder.
+          Erfaringen bag kommer fra arbejdet som Team Lead hos Dalux med distribuerede .NET-systemer i stor skala og fra mange års integrationer og webplatforme for mindre virksomheder.
         </p>
       </div>
       <div>
@@ -300,11 +300,11 @@ const jsonLd = [
       <div class="min-w-0">
         <p class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-accent">Kontakt</p>
         <h2 id="cta-title" class="mt-3 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-[2.6rem] sm:leading-[1.1]">Hvor sikre er jeres systemer i dag?</h2>
-        <p class="mt-5 max-w-[52ch] leading-relaxed text-muted">Fortæl kort, hvilke systemer I har, og hvordan de bliver vedligeholdt i dag. Så vender jeg tilbage med et forslag til, hvor vi starter.</p>
+        <p class="mt-5 max-w-[52ch] leading-relaxed text-muted">Fortæl kort, hvilke systemer I har, og hvordan de bliver vedligeholdt i dag. Så vender vi tilbage med et forslag til, hvor vi starter.</p>
         <ul class="mt-7 space-y-2.5 text-fg">
           <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Første samtale er uforpligtende</li>
-          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Jeg kigger gerne på jeres offentlige systemer på forhånd</li>
-          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Du taler med den, der holder øje med jeres systemer</li>
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Vi kigger gerne på jeres offentlige systemer på forhånd</li>
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>I taler med dem, der holder øje med jeres systemer</li>
         </ul>
         <p class="mt-8 text-sm text-muted">Eller skriv direkte: <a class="font-mono text-accent hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>

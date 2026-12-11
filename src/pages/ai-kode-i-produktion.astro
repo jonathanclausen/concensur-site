@@ -2,9 +2,12 @@
 import Base from '../layouts/Base.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { service, faqPage, breadcrumbs } from '../lib/schema';
+import ContactForm from '../components/ContactForm.astro';
 import { SITE } from '../data/site';
 
 const path = '/ai-kode-i-produktion/';
+const input =
+  'w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-[15px] text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none';
 const title = 'AI-kode i produktion med senior-review | Concensur';
 const description =
   'I bygger features med kodeagenter i jeres eget tempo. Jeg reviewer, tester på staging og står for release, så intet går i produktion uden en erfaren seniorudvikler har godkendt det.';
@@ -62,15 +65,15 @@ const rules: [string, string][] = [
   ['Jeg har det sidste ord', 'Intet går i produktion uden min godkendelse. Det er hele pointen.'],
   ['Altid via pull request og staging', 'Ingen direkte ændringer på det kørende system, heller ikke de små.'],
   ['Små ændringer', 'Én feature eller rettelse pr. pull request. Det gør review hurtigere og billigere for jer.'],
-  ['Fast svartid', 'Review inden for to hverdage. Kritiske fejl i produktion har en særskilt vagtaftale.'],
-  ['Omarbejde har en grænse', 'Kræver en ændring et stort omarbejde, går den tilbage til jer med feedback, eller timerne faktureres særskilt.'],
-  ['Jeres værktøjer er jeres', 'I betaler selv for jeres AI-værktøjer. Jeg videresælger ikke forbrug.'],
+  ['Fast svartid', 'Review inden for to hverdage, så jeres team aldrig står og venter.'],
+  ['Konkret feedback', 'Sender jeg en ændring tilbage, får I en præcis forklaring, som jeres team og agenter kan arbejde videre med.'],
+  ['Frit valg af værktøj', 'I bruger de kodeagenter og modeller, I foretrækker. Opsætningen virker med dem alle.'],
 ];
 
 const pricing = [
   { name: 'Fast månedligt grundbeløb', text: 'Drift og overvågning, sikkerhedsopdateringer, staging og pipeline samt et fast antal timer til review og sparring. Giver jer garanteret kapacitet og mig mulighed for at kende systemet indgående.' },
   { name: 'Pris pr. ændring', text: 'Fast pris efter størrelse, så I kan budgettere uden timeregnskab: lille (tekst og styling), mellem (ny formular, side eller indstilling) og stor (integrationer, betaling, prislogik), som estimeres hver for sig.' },
-  { name: 'Akut hjælp', text: 'Hændelser i produktion uden for aftalt tid afregnes efter en særskilt vagttakst.' },
+  { name: 'Drift og hændelser', text: 'Jeg overvåger det, der er udrullet, og rykker ud, hvis noget går galt i produktion. I har én person, der kender systemet og tager ansvar for det.' },
 ];
 
 const fit = [
@@ -98,15 +101,11 @@ const faq = [
   },
   {
     q: 'Hvor hurtigt bliver en ændring reviewet?',
-    a: 'Standard er review inden for to hverdage. Små ændringer går som regel hurtigere. Kritiske fejl i produktion håndteres efter en særskilt vagtaftale.',
+    a: 'Standard er review inden for to hverdage. Små ændringer går som regel hurtigere, og kritiske fejl i produktion får altid første prioritet.',
   },
   {
     q: 'Hvad koster det?',
-    a: 'Prisen består af et fast månedligt grundbeløb til drift, pipeline og et antal review-timer, plus en fast pris pr. ændring efter størrelse. Store ændringer som integrationer og betalingslogik estimeres hver for sig. I betaler selv jeres AI-værktøjer.',
-  },
-  {
-    q: 'Hvem har ansvaret, hvis en fejl slipper igennem?',
-    a: 'Det aftales skriftligt. Typisk er mit ansvar begrænset til de honorarer, der er betalt for perioden, og jeg står for at rette fejl, der skyldes mit review eller min release. Jeres team ejer koden, det skriver.',
+    a: 'Prisen består af et fast månedligt grundbeløb til drift, pipeline og et antal review-timer, plus en fast pris pr. ændring efter størrelse. Store ændringer som integrationer og betalingslogik estimeres hver for sig, så I kender prisen, før arbejdet starter.',
   },
 ];
 
@@ -142,7 +141,7 @@ const jsonLd = [
           Jeres team bygger features med kodeagenter i jeres eget tempo. Jeg reviewer hver ændring, tester den på staging og står for release og drift. I får farten fra AI uden at sætte kunder, data eller omsætning på spil.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/#contact" class="rounded-lg bg-accent px-5 py-3 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90">Book en uforpligtende snak</a>
+          <a href="#kontakt" class="rounded-lg bg-accent px-5 py-3 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90">Book en uforpligtende snak</a>
           <a href="#how" class="rounded-lg border border-line bg-panel px-5 py-3 text-[15px] font-medium text-fg transition-colors hover:border-accent">Sådan fungerer det</a>
         </div>
       </div>
@@ -227,7 +226,7 @@ const jsonLd = [
       <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
         <SectionHeading id="price-title" eyebrow="Prismodel" title="Forudsigelig pris, der følger med, hvad I bygger" />
         <p class="-mt-6 mb-9 max-w-[52ch] leading-relaxed text-muted lg:mt-0 lg:justify-self-end">
-          Grundbeløbet betaler for, at jeg kender jeres system og altid er klar. Prisen pr. ændring skalerer med, hvor meget I bygger.
+          Grundbeløbet sikrer, at jeg kender jeres system og altid er klar. Prisen pr. ændring skalerer med, hvor meget I bygger.
         </p>
       </div>
       <div class="grid gap-5 lg:grid-cols-3">
@@ -277,16 +276,46 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="relative overflow-hidden" aria-labelledby="cta-title">
+  <!-- Contact -->
+  <section id="kontakt" class="relative scroll-mt-20 overflow-hidden" aria-labelledby="cta-title">
     <div class="contact-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-    <div class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-      <h2 id="cta-title" class="text-balance text-3xl font-semibold tracking-tight text-fg sm:text-[2.6rem] sm:leading-[1.1]">Lad os se på jeres setup</h2>
-      <p class="mx-auto mt-5 max-w-[52ch] leading-relaxed text-muted">Fortæl kort, hvad I bygger, og hvordan I arbejder i dag. Så foreslår jeg en opsætning og en pris, der passer til jeres tempo.</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="/#contact" class="rounded-lg bg-accent px-5 py-3 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90">Book en uforpligtende snak</a>
-        <a href={`mailto:${SITE.email}`} class="rounded-lg border border-line bg-panel px-5 py-3 font-mono text-[14px] text-fg transition-colors hover:border-accent">{SITE.email}</a>
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.1fr]">
+      <div class="min-w-0">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-accent">Kontakt</p>
+        <h2 id="cta-title" class="mt-3 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-[2.6rem] sm:leading-[1.1]">Lad os se på jeres setup</h2>
+        <p class="mt-5 max-w-[52ch] leading-relaxed text-muted">Fortæl kort, hvad I bygger, og hvordan I arbejder i dag. Så vender jeg tilbage med et forslag til opsætning og samarbejde, der passer til jeres tempo.</p>
+        <ul class="mt-7 space-y-2.5 text-fg">
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Første samtale er uforpligtende</li>
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Jeg kigger gerne på jeres repository på forhånd</li>
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Du taler med den, der reviewer jeres kode</li>
+        </ul>
+        <p class="mt-8 text-sm text-muted">Eller skriv direkte: <a class="font-mono text-accent hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
+      <ContactForm lang="da" subject="Ny henvendelse: AI-kode i produktion"
+        messageLabel="Hvad bygger I, og hvordan arbejder I i dag?"
+        placeholder="Fx: Vi har en webshop med eget backend. To fra teamet bygger nye features med kodeagenter, men vi tør ikke udrulle uden review."
+        submitLabel="Send forespørgsel">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="cf-company" class="mb-1.5 block font-mono text-xs text-muted">Virksomhed</label>
+            <input id="cf-company" name="company" type="text" autocomplete="organization" class={input} />
+          </div>
+          <div>
+            <label for="cf-pace" class="mb-1.5 block font-mono text-xs text-muted">Forventede ændringer pr. måned</label>
+            <select id="cf-pace" name="changes_per_month" class={input}>
+              <option value="">Vælg</option>
+              <option>Under 5</option>
+              <option>5–15</option>
+              <option>Over 15</option>
+              <option>Ved ikke endnu</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="cf-stack" class="mb-1.5 block font-mono text-xs text-muted">Platform og teknologi (valgfrit)</label>
+          <input id="cf-stack" name="stack" type="text" placeholder="Fx .NET, Next.js, WooCommerce" class={input} />
+        </div>
+      </ContactForm>
     </div>
   </section>
 </Base>

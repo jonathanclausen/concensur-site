@@ -2,9 +2,19 @@
 import { t, type Lang } from '../i18n';
 import { SITE } from '../data/site';
 
-interface Props { lang: Lang; subject?: string }
+interface Props {
+  lang: Lang;
+  subject?: string;
+  /** Overrides for a form aimed at one offer; extra fields go in the default slot. */
+  messageLabel?: string;
+  placeholder?: string;
+  submitLabel?: string;
+}
 const { lang, subject = 'Ny henvendelse fra concensur.dk' } = Astro.props;
 const c = t(lang).contact;
+const messageLabel = Astro.props.messageLabel ?? c.formMessage;
+const placeholder = Astro.props.placeholder ?? c.formMessagePlaceholder;
+const submitLabel = Astro.props.submitLabel ?? c.formSubmit;
 const input =
   'w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-[15px] text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none';
 ---
@@ -32,13 +42,14 @@ const input =
       <input id="cf-email" name="email" type="email" autocomplete="email" required class={input} />
     </div>
   </div>
+  <slot />
   <div>
-    <label for="cf-message" class="mb-1.5 block font-mono text-xs text-muted">{c.formMessage}</label>
-    <textarea id="cf-message" name="message" rows="4" required placeholder={c.formMessagePlaceholder} class={`${input} resize-y`}></textarea>
+    <label for="cf-message" class="mb-1.5 block font-mono text-xs text-muted">{messageLabel}</label>
+    <textarea id="cf-message" name="message" rows="4" required placeholder={placeholder} class={`${input} resize-y`}></textarea>
   </div>
   <button type="submit"
           class="rounded-lg bg-accent px-6 py-2.5 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">
-    {c.formSubmit}
+    {submitLabel}
   </button>
   <p data-success class="hidden text-sm font-medium text-ok" role="status">{c.formSuccess}</p>
   <p data-error class="hidden text-sm font-medium text-rose-400" role="alert">{c.formError}</p>

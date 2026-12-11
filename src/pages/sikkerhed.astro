@@ -1,0 +1,350 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { service, faqPage, breadcrumbs } from '../lib/schema';
+import ContactForm from '../components/ContactForm.astro';
+import { SITE } from '../data/site';
+
+const path = '/sikkerhed/';
+const input =
+  'w-full rounded-lg border border-line bg-bg px-3.5 py-2.5 text-[15px] text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none';
+const title = 'Sikkerhedsopdateringer og sårbarhedshåndtering | Concensur';
+const description =
+  'AI finder nye sårbarheder næsten time for time. Jeg overvåger jeres systemer og afhængigheder, prioriterer det, der rammer jer, og patcher, tester og udruller, før angriberne når frem.';
+
+// Example morning shown in the hero. Each line is a list of [class, text] spans.
+type Line = [string, string][];
+const info = (label: string, detail: string): Line => [['text-info', '● '], ['', label + ' '], ['text-muted', detail]];
+const crit = (label: string, detail: string): Line => [['text-rose-400', '● '], ['', label + ' '], ['text-muted', detail]];
+const warn = (label: string, detail: string): Line => [['text-accent', '● '], ['', label + ' '], ['text-muted', detail]];
+const done = (text: string): Line => [['', '  '], ['text-ok', '✓ ' + text]];
+const feed: Line[] = [
+  [['text-accent', '› '], ['', 'Sårbarhedstjek  tirsdag 07:30']],
+  info('Nye CVE’er', '187 siden i går · 3 rammer jeres systemer'),
+  crit('Kritisk', 'billedbibliotek i kundeportalen · udnyttes aktivt'),
+  [['', '  '], ['text-muted', '→ eksponeret via upload · patch klar']],
+  warn('Middel', 'logningspakke i API · ikke tilgængelig udefra'),
+  info('Lav', 'testværktøj · kun i udvikling · næste release'),
+  info('Staging', 'patch testet · login, upload og betaling ok'),
+  done('udrullet 09:12 · overvåges · noteret i loggen'),
+];
+
+const stats = [
+  { n: '48.185', label: 'nye CVE’er i 2025', sub: 'Godt 130 om dagen og ny rekord.', src: 'https://www.trendmicro.com/en_us/research/26/g/making-sense-of-the-vulnpocalypse.html', srcName: 'Trend Micro' },
+  { n: '~66.000', label: 'forventet i 2026', sub: 'Første halvår lå næsten 50 % over 2025.', src: 'https://www.trendmicro.com/en_us/research/26/g/making-sense-of-the-vulnpocalypse.html', srcName: 'FIRST via Trend Micro' },
+  { n: '10.000+', label: 'alvorlige fejl fundet af én AI-model', sub: 'Hos ca. 50 virksomheder på den første måned.', src: 'https://www.anthropic.com/news/glasswing-initial-update', srcName: 'Anthropic' },
+  { n: '−7 dage', label: 'fra sårbarhed til angreb', sub: 'De fejl, der angribes, udnyttes i snit en uge før patchen findes.', src: 'https://www.helpnetsecurity.com/2026/03/24/mandiant-m-trends-2026/', srcName: 'Mandiant M-Trends 2026' },
+];
+
+const risks = [
+  {
+    title: 'Køen vokser hurtigere end teamet',
+    text: 'Hver dag kommer der over hundrede nye CVE’er. De fleste er ligegyldige for jer, men nogle få er kritiske, og de gemmer sig i mængden. Det kræver fast opmærksomhed at finde dem, og det er sjældent nogens job.',
+  },
+  {
+    title: 'Angriberne har de samme værktøjer',
+    text: 'De AI-modeller, der finder fejl for forsvarerne, kan også bruges til at bygge angreb. Tiden fra en sårbarhed bliver kendt, til den bliver udnyttet, er gået fra uger til timer.',
+  },
+  {
+    title: 'Det meste af jeres kode er andres',
+    text: 'En typisk webshop eller kundeportal består af hundredvis af open source-pakker. Det er netop dér, AI-scanningerne finder tusindvis af gamle fejl lige nu, og de skal lukkes i jeres version af koden.',
+  },
+];
+
+const steps: [string, string][] = [
+  ['Kortlægning', 'Jeg laver en komplet oversigt over jeres systemer, servere, frameworks og afhængigheder med præcise versioner. Den bliver grundlaget for alt det andet.'],
+  ['Overvågning', 'Nye sårbarheder bliver matchet mod netop jeres versioner hver dag. I hører kun om det, der faktisk rammer jer.'],
+  ['Prioritering', 'Udnyttes fejlen allerede? Kan den nås udefra? Rører den kundedata? Det afgør, om den lukkes i dag eller i næste planlagte opdatering.'],
+  ['Patch og test', 'Jeg opdaterer, retter brud i koden og tester på staging, så en sikkerhedsopdatering aldrig tager webshoppen eller integrationen ned.'],
+  ['Udrulning og dokumentation', 'Jeg udruller, overvåger og noterer, hvad der er lukket og hvornår. I får en kort månedlig status i almindeligt sprog.'],
+];
+
+const checks = [
+  'Afhængigheder og open source-pakker, også de indirekte',
+  'Frameworks og runtime: .NET, Node, PHP og deres versioner',
+  'Servere, containere og cloud-opsætning',
+  'Adgange, rettigheder og hemmeligheder som API-nøgler',
+  'Login, API’er og andet, der kan nås udefra',
+  'Logning og overvågning, så I opdager misbrug i tide',
+  'Backup og gendannelse, der faktisk er testet',
+  'Jeres egen kode, gennemgået med AI for de fejl, angriberne leder efter',
+];
+
+const rules: [string, string][] = [
+  ['Kritisk går forrest', 'Aktivt udnyttede sårbarheder bliver vurderet samme hverdag, som de bliver kendt.'],
+  ['Altid testet først', 'Hver opdatering kører på staging, før den rammer jeres kunder.'],
+  ['Én fast person', 'Jeg kender jeres systemer, så I ikke skal forklare det hele forfra, når det haster.'],
+  ['Dokumenteret', 'En løbende log over sårbarheder og rettelser, som I kan vise til kunder, revisor eller i forbindelse med NIS2.'],
+  ['Almindeligt sprog', 'Månedlig status uden fagsprog: hvad er lukket, hvad er planlagt, og hvor står I.'],
+  ['Jeres nuværende setup', 'Jeg arbejder i de systemer og den hosting, I allerede har.'],
+];
+
+const offers = [
+  { name: 'Sikkerhedsgennemgang', text: 'Et engangsforløb, hvor jeg kortlægger jeres systemer, finder de mest presserende huller og lukker dem. I får en klar prioriteret liste over resten.' },
+  { name: 'Løbende overvågning og patching', text: 'Fast månedlig aftale: daglig overvågning, prioritering, opdateringer, test og udrulning samt månedlig status. Den sikreste måde at holde trit med tempoet.' },
+  { name: 'Akut hjælp', text: 'Er der en kritisk sårbarhed i jeres system lige nu, eller er I blevet ramt? Så starter vi dér og lukker hullet først.' },
+];
+
+const fit = [
+  'I har en webshop, kundeportal, integration eller et internt system, som forretningen er afhængig af',
+  'Systemet er bygget af et bureau eller en freelancer, der ikke længere holder det opdateret',
+  'Jeres udviklere vil hellere bygge nyt end jagte sikkerhedsopdateringer',
+  'Kunder eller samarbejdspartnere begynder at stille krav til jeres IT-sikkerhed',
+];
+
+const faq = [
+  {
+    q: 'Hvad er en CVE?',
+    a: 'CVE står for Common Vulnerabilities and Exposures. Det er det fælles nummersystem for offentligt kendte sårbarheder i software. Når en fejl får et CVE-nummer, er den kendt af alle, også af angriberne, og derfor gælder det om at lukke den hurtigt.',
+  },
+  {
+    q: 'Hvorfor kommer der så mange sårbarheder lige nu?',
+    a: 'Der blev offentliggjort 48.185 CVE’er i 2025, og 2026 ligger markant højere. En stor del af stigningen skyldes, at AI-modeller nu kan gennemgå kode automatisk og finde fejl, som har ligget skjult i årevis. Det er godt på længere sigt, men lige nu betyder det, at der skal opdateres oftere og hurtigere.',
+  },
+  {
+    q: 'Kan I også holde systemer opdateret, som andre har bygget?',
+    a: 'Ja. De fleste af de systemer, jeg overtager, er bygget af et bureau, en freelancer eller et tidligere internt team. Jeg starter med en kortlægning, så jeg kender systemet, før jeg ændrer noget.',
+  },
+  {
+    q: 'Hjælper det os med NIS2?',
+    a: 'NIS2 trådte i kraft i Danmark 1. juli 2025 og stiller krav om blandt andet sårbarhedshåndtering og sikkerhed i forsyningskæden. Mange virksomheder mærker kravene gennem deres kunder, også selvom de ikke selv er direkte omfattet. Den løbende overvågning, patching og dokumentation dækker den tekniske del af de krav.',
+  },
+  {
+    q: 'Hvad koster det?',
+    a: 'Det afhænger af, hvor mange systemer I har, og hvor ofte de ændrer sig. De fleste starter med en sikkerhedsgennemgang til fast pris og fortsætter med en fast månedlig aftale. I kender prisen, før vi går i gang.',
+  },
+];
+
+const jsonLd = [
+  service({
+    name: 'Sårbarhedshåndtering og sikkerhedsopdateringer',
+    description,
+    path,
+    serviceType: 'Sårbarhedsovervågning, patch management og sikkerhedsgennemgang af webapplikationer og integrationer',
+    audience: 'Virksomheder med webshops, kundeportaler, integrationer og interne systemer',
+  }),
+  faqPage(faq),
+  breadcrumbs([
+    { name: 'Forside', path: '/' },
+    { name: 'Sikkerhed', path },
+  ]),
+];
+---
+
+<Base {title} {description} {path} lang="da" alternates={[{ lang: 'da', path }]} {jsonLd}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line" aria-labelledby="hero-title">
+    <div class="hero-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-16 sm:px-6 sm:pt-20 lg:grid-cols-2">
+      <div class="min-w-0">
+        <nav aria-label="Brødkrumme" class="font-mono text-[13px] text-muted">
+          <a href="/" class="hover:text-fg">Forside</a> <span aria-hidden="true">/</span> <span class="text-fg">Sikkerhed</span>
+        </nav>
+        <h1 id="hero-title" class="mt-6 text-balance text-[2.5rem] font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl">
+          AI finder nye sårbarheder hver time. Jeg sørger for, at jeres bliver lukket <span class="whitespace-nowrap text-accent">først.</span>
+        </h1>
+        <p class="mt-6 max-w-[58ch] leading-relaxed text-muted">
+          Der kommer over hundrede nye CVE’er om dagen, og angriberne bruger AI til at udnytte dem hurtigere end nogensinde. Jeg overvåger jeres systemer, finder det, der rammer jer, og patcher, tester og udruller, før det bliver et problem.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#kontakt" class="rounded-lg bg-accent px-5 py-3 text-[15px] font-medium text-on-accent transition-opacity hover:opacity-90">Få tjekket jeres systemer</a>
+          <a href="#how" class="rounded-lg border border-line bg-panel px-5 py-3 text-[15px] font-medium text-fg transition-colors hover:border-accent">Sådan fungerer det</a>
+        </div>
+      </div>
+
+      <figure class="relative min-w-0 overflow-hidden rounded-xl border border-line bg-panel shadow-[0_30px_80px_-20px_rgba(240,177,62,0.18)] ring-1 ring-accent/10">
+        <figcaption class="flex items-center gap-[7px] border-b border-line bg-panel2 px-3.5 py-2 font-mono text-xs text-muted">
+          <i class="hidden size-2.5 rounded-full bg-line sm:block" aria-hidden="true"></i><i class="hidden size-2.5 rounded-full bg-line sm:block" aria-hidden="true"></i><i class="hidden size-2.5 rounded-full bg-line sm:block" aria-hidden="true"></i>
+          <span class="ml-2">Eksempel på en morgen</span>
+        </figcaption>
+        <pre class="overflow-x-auto whitespace-pre-wrap p-[18px] font-mono text-[13px] leading-[1.75] text-fg">{feed.map((line, i) => (
+          <span class="term-line block" style={`--i:${i}`}>{line.map(([cls, text]) => <span class={cls}>{text}</span>)}</span>
+        ))}</pre>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="border-b border-line bg-panel/40" aria-labelledby="stats-title">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 id="stats-title" class="sr-only">Sårbarheder i tal</h2>
+      <dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((s) => (
+          <div>
+            <dt class="font-mono text-3xl font-semibold tracking-tight text-accent sm:text-4xl">{s.n}</dt>
+            <dd class="mt-2">
+              <span class="block font-semibold text-fg">{s.label}</span>
+              <span class="mt-1 block text-[14px] leading-relaxed text-muted">{s.sub}</span>
+              <a href={s.src} rel="noopener" target="_blank" class="mt-2 inline-block font-mono text-[11px] text-muted/80 underline decoration-line underline-offset-2 hover:text-fg">Kilde: {s.srcName}</a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="border-b border-line" aria-labelledby="why-title">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <SectionHeading id="why-title" eyebrow="Hvorfor nu" title="Sikkerhedsopdateringer er gået fra kvartalsvis til dagligt" />
+        <p class="-mt-6 mb-9 max-w-[52ch] leading-relaxed text-muted lg:mt-0 lg:justify-self-end">
+          Styrelsen for Samfundssikkerhed vurderer truslen fra cyberkriminalitet mod Danmark som meget høj. Med AI på begge sider handler det om, hvem der kommer først.
+        </p>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-3">
+        {risks.map((r) => (
+          <article class="rounded-2xl border border-line bg-panel p-7">
+            <h3 class="text-xl font-semibold leading-tight tracking-tight text-fg">{r.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-muted">{r.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section id="how" class="scroll-mt-20 border-b border-line bg-panel/40" aria-labelledby="how-title">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <SectionHeading id="how-title" eyebrow="Sådan fungerer det" title="Fra ny CVE til lukket hul i fem trin" />
+      <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+        {steps.map(([t, text], i) => (
+          <li>
+            <span class="grid size-9 place-items-center rounded-full border border-accent/60 bg-bg font-mono text-sm text-accent">{i + 1}</span>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight text-fg">{t}</h3>
+            <p class="mt-1.5 text-[14.5px] leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- What I cover + rules -->
+  <section class="border-b border-line" aria-labelledby="check-title">
+    <div class="mx-auto grid max-w-6xl gap-14 px-4 py-24 sm:px-6 lg:grid-cols-2">
+      <div>
+        <SectionHeading id="check-title" eyebrow="Dækning" title="Hvad jeg holder øje med" />
+        <ul class="space-y-3 text-[15.5px] text-fg">
+          {checks.map((c) => <li class="flex gap-2.5"><span class="mt-[2px] text-ok" aria-hidden="true">✓</span><span>{c}</span></li>)}
+        </ul>
+        <p class="mt-6 max-w-[52ch] text-[14.5px] leading-relaxed text-muted">
+          Erfaringen kommer fra mit daglige arbejde som Team Lead hos Dalux, hvor jeg udruller og holder distribuerede .NET-systemer kørende i stor skala, og fra mange års integrationer og webplatforme for mindre virksomheder.
+        </p>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Spillereglerne" title="Det aftaler vi fra start" />
+        <dl class="grid gap-3 sm:grid-cols-2">
+          {rules.map(([t, text]) => (
+            <div class="rounded-xl border border-line bg-panel px-4 py-4">
+              <dt class="font-semibold text-fg">{t}</dt>
+              <dd class="mt-1 text-[14px] leading-relaxed text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section id="samarbejde" class="scroll-mt-20 border-b border-line bg-panel/40" aria-labelledby="offer-title">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <SectionHeading id="offer-title" eyebrow="Samarbejde" title="Start med et overblik. Hold det sikkert bagefter." />
+        <p class="-mt-6 mb-9 max-w-[52ch] leading-relaxed text-muted lg:mt-0 lg:justify-self-end">
+          De fleste starter med en gennemgang og fortsætter med løbende overvågning. Haster det, starter vi med det akutte.
+        </p>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-3">
+        {offers.map((p, i) => (
+          <article class:list={['rounded-2xl border p-7', i === 1 ? 'border-accent/60 bg-accent/[0.06]' : 'border-line bg-panel']}>
+            <h3 class="text-xl font-semibold leading-tight tracking-tight text-fg">{p.name}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-muted">{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Fit -->
+  <section class="border-b border-line" aria-labelledby="fit-title">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <SectionHeading id="fit-title" eyebrow="Passer til jer" title="Når forretningen kører på software, I ikke vil bekymre jer om" />
+      <ul class="grid gap-3 text-[15.5px] text-fg sm:grid-cols-2">
+        {fit.map((c) => <li class="flex gap-2.5"><span class="mt-[2px] text-ok" aria-hidden="true">✓</span><span>{c}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-b border-line" aria-labelledby="faq-title">
+    <div class="mx-auto max-w-3xl px-4 py-24 sm:px-6">
+      <SectionHeading id="faq-title" eyebrow="Spørgsmål" title="Ofte stillede spørgsmål" />
+      <div class="divide-y divide-line border-y border-line">
+        {faq.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold tracking-tight text-fg">
+              <h3>{f.q}</h3>
+              <span class="mt-1 font-mono text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="kontakt" class="relative scroll-mt-20 overflow-hidden" aria-labelledby="cta-title">
+    <div class="contact-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.1fr]">
+      <div class="min-w-0">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-accent">Kontakt</p>
+        <h2 id="cta-title" class="mt-3 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-[2.6rem] sm:leading-[1.1]">Hvor sikre er jeres systemer i dag?</h2>
+        <p class="mt-5 max-w-[52ch] leading-relaxed text-muted">Fortæl kort, hvilke systemer I har, og hvordan de bliver vedligeholdt i dag. Så vender jeg tilbage med et forslag til, hvor vi starter.</p>
+        <ul class="mt-7 space-y-2.5 text-fg">
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Første samtale er uforpligtende</li>
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Jeg kigger gerne på jeres offentlige systemer på forhånd</li>
+          <li class="flex gap-2.5"><span class="text-ok" aria-hidden="true">✓</span>Du taler med den, der holder øje med jeres systemer</li>
+        </ul>
+        <p class="mt-8 text-sm text-muted">Eller skriv direkte: <a class="font-mono text-accent hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <ContactForm lang="da" subject="Ny henvendelse: Sikkerhed"
+        messageLabel="Hvilke systemer skal holdes sikre?"
+        placeholder="Fx: Vi har en webshop og en integration til vores ERP, som et bureau byggede for tre år siden. Ingen har opdateret den siden."
+        submitLabel="Send forespørgsel">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="cf-company" class="mb-1.5 block font-mono text-xs text-muted">Virksomhed</label>
+            <input id="cf-company" name="company" type="text" autocomplete="organization" class={input} />
+          </div>
+          <div>
+            <label for="cf-updated" class="mb-1.5 block font-mono text-xs text-muted">Hvornår blev systemerne sidst opdateret?</label>
+            <select id="cf-updated" name="last_updated" class={input}>
+              <option value="">Vælg</option>
+              <option>Inden for den seneste måned</option>
+              <option>Inden for det seneste år</option>
+              <option>Mere end et år siden</option>
+              <option>Ved ikke</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="cf-need" class="mb-1.5 block font-mono text-xs text-muted">Hvad har I brug for?</label>
+            <select id="cf-need" name="need" class={input}>
+              <option value="">Vælg</option>
+              <option>Sikkerhedsgennemgang</option>
+              <option>Løbende overvågning og patching</option>
+              <option>Akut hjælp med en sårbarhed</option>
+              <option>Ved ikke endnu</option>
+            </select>
+          </div>
+          <div>
+            <label for="cf-stack" class="mb-1.5 block font-mono text-xs text-muted">Platform og teknologi (valgfrit)</label>
+            <input id="cf-stack" name="stack" type="text" placeholder="Fx .NET, WordPress, Shopify-app" class={input} />
+          </div>
+        </div>
+      </ContactForm>
+    </div>
+  </section>
+</Base>

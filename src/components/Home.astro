@@ -194,16 +194,22 @@ const runs: { tab: string; lines: Line[] }[] = en
       </ul>
     </div>
     {!en && (
-      <a href="/ai-kode-i-produktion/" class="group mt-8 flex flex-col gap-1 rounded-xl border border-line bg-panel px-5 py-4 transition-colors hover:border-accent/60 sm:flex-row sm:items-center sm:justify-between">
-        <span class="text-fg"><span class="font-semibold">Bygger I selv med kodeagenter?</span> <span class="text-muted">Jeg reviewer, tester og står for release, så intet går i produktion uden en senior har godkendt det.</span></span>
-        <span class="shrink-0 font-mono text-sm text-accent">Læs mere <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span></span>
-      </a>
-    )}
-    {!en && (
-      <a href="/sikkerhed/" class="group mt-3 flex flex-col gap-1 rounded-xl border border-line bg-panel px-5 py-4 transition-colors hover:border-accent/60 sm:flex-row sm:items-center sm:justify-between">
-        <span class="text-fg"><span class="font-semibold">AI finder nye sårbarheder hver time.</span> <span class="text-muted">Få jeres systemer overvåget, patchet og testet, før angriberne når frem.</span></span>
-        <span class="shrink-0 font-mono text-sm text-accent">Læs mere <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span></span>
-      </a>
+      <div class="mt-14 border-t border-line pt-10">
+        <p class="font-mono text-xs uppercase tracking-[0.1em] text-muted">Løbende aftaler</p>
+        <div class="mt-5 grid gap-5 md:grid-cols-2">
+          {[
+            { href: '/ai-kode-i-produktion/', tag: 'Review & release', title: 'AI-kode i produktion', text: 'Bygger I selv med kodeagenter? Jeg reviewer, tester og står for release, så intet går i produktion uden en senior har godkendt det.' },
+            { href: '/sikkerhed/', tag: 'Sikkerhed', title: 'Sårbarheder lukket i tide', text: 'AI finder nye sårbarheder hver time. Få jeres systemer overvåget, patchet og testet, før angriberne når frem.' },
+          ].map((c) => (
+            <a href={c.href} class="group flex flex-col rounded-2xl border border-line bg-panel p-6 transition duration-200 hover:-translate-y-0.5 hover:border-accent/50">
+              <span class="self-start rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-muted">{c.tag}</span>
+              <h3 class="mt-4 text-xl font-semibold leading-tight tracking-tight text-fg">{c.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-muted">{c.text}</p>
+              <span class="mt-4 font-mono text-sm text-accent">Læs mere <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
     )}
   </div>
 </section>

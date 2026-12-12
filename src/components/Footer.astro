@@ -16,9 +16,8 @@ const year = new Date().getFullYear();
       <span aria-hidden="true">&middot;</span>
       <a href={`mailto:${SITE.email}`} class="hover:text-fg">{SITE.email}</a>
       <span aria-hidden="true">&middot;</span>
-      {lang === 'da' && <><a href="/ai-kode-i-produktion/" class="hover:text-fg">AI-kode i produktion</a><span aria-hidden="true">&middot;</span></>}
+      {lang === 'da' && <><a href="/ai-kode-i-produktion/" class="hover:text-fg">AI-kode i produktion</a><span aria-hidden="true">&middot;</span><a href="/sikkerhed/" class="hover:text-fg">Sikkerhed</a><span aria-hidden="true">&middot;</span></>}
       <a href={SITE.linkedin} rel="me noopener" target="_blank" class="hover:text-fg">LinkedIn</a>
-      {lang === 'da' && <><span aria-hidden="true">&middot;</span><a href="/sikkerhed/" class="hover:text-fg">Sikkerhed</a></>}
     </p>
   </div>
 </footer>
